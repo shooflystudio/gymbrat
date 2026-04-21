@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Workouts</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f7f6f2;
+    --bg2: #eeecea;
+    --bg3: #e4e2de;
+    --card: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --text: #1a1916;
+    --text2: #6b6960;
+    --text3: #a09e97;
+    --teal: #0f6e56;
+    --teal-light: #e1f5ee;
+    --teal-mid: #1d9e75;
+    --blue: #185fa5;
+    --blue-light: #e6f1fb;
+    --amber: #ba7517;
+    --amber-light: #faeeda;
+    --coral: #993c1d;
+    --coral-light: #faece7;
+    --streak: #ef9f27;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --bg2: #1c1b18;
+      --bg3: #242320;
+      --card: #1e1d1a;
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.12);
+      --text: #f0ece4;
+      --text2: #9a9690;
+      --text3: #5a5850;
+      --teal: #1d9e75;
+      --teal-light: #0a2e22;
+      --teal-mid: #1d9e75;
+      --blue: #378add;
+      --blue-light: #0a1f36;
+      --amber: #ef9f27;
+      --amber-light: #2a1e06;
+      --coral: #d85a30;
+      --coral-light: #2a1008;
+      --streak: #ef9f27;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 420px;
+    margin: 0 auto;
+    padding-bottom: 100px;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 52px 20px 16px;
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .app-name { font-size:22px; font-weight:600; letter-spacing:-0.5px; }
+  .streak-pill {
+    display:flex; align-items:center; gap:5px;
+    background: var(--amber-light);
+    border: 1px solid var(--amber);
+    border-radius:20px;
+    padding:4px 10px;
+    font-size:13px; font-weight:500; color:var(--amber);
+    cursor:pointer;
+    transition: transform .15s;
+  }
+  .streak-pill:active { transform:scale(0.96); }
+  .streak-flame { font-size:16px; }
+
+  /* TABS */
+  .tabs { display:flex; gap:6px; }
+  .tab {
+    flex:1; padding:8px 0; border-radius:var(--radius-sm);
+    font-size:13px; font-weight:500; text-align:center;
+    border:1px solid var(--border2); color:var(--text2);
+    background:transparent; cursor:pointer;
+    transition: all .2s;
+  }
+  .tab.active-a { background:var(--teal-light); color:var(--teal); border-color:var(--teal-mid); }
+  .tab.active-b { background:var(--blue-light); color:var(--blue); border-color:var(--blue); }
+
+  /* PROGRESS */
+  .progress-wrap { padding:14px 20px 0; }
+  .progress-meta { display:flex; justify-content:space-between; font-size:11px; color:var(--text3); margin-bottom:6px; }
+  .progress-track { height:3px; background:var(--bg3); border-radius:2px; }
+  .progress-fill { height:3px; border-radius:2px; background:var(--teal-mid); transition:width .4s ease; }
+
+  /* SECTION */
+  .section { padding:18px 20px 0; }
+  .section-label {
+    font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--text3); margin-bottom:10px; display:flex; align-items:center; gap:6px;
+  }
+  .section-label span { font-family:'DM Mono',monospace; }
+
+  /* EXERCISE CARD */
+  .ex-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:var(--radius); margin-bottom:8px; overflow:hidden;
+    transition: opacity .3s;
+  }
+  .ex-card.completed { opacity:0.45; }
+  .ex-top { display:flex; gap:12px; padding:12px 14px; align-items:flex-start; }
+  .ex-img {
+    width:52px; height:52px; border-radius:10px;
+    background:var(--bg2); border:1px solid var(--border);
+    flex-shrink:0; overflow:hidden; display:flex; align-items:center; justify-content:center;
+    font-size:10px; color:var(--text3); text-align:center; line-height:1.3;
+    cursor:pointer; position:relative;
+  }
+  .ex-img img { width:100%; height:100%; object-fit:cover; border-radius:9px; }
+  .ex-img-label { font-size:9px; color:var(--text3); padding:4px; text-align:center; }
+  .ex-info { flex:1; min-width:0; }
+  .ex-name { font-size:14px; font-weight:500; margin-bottom:2px; line-height:1.3; }
+  .ex-meta { font-size:11px; color:var(--text2); }
+  .ex-last { font-size:10px; color:var(--text3); font-family:'DM Mono',monospace; margin-top:3px; }
+  .pr-badge {
+    font-size:9px; font-weight:600; background:var(--amber); color:#fff;
+    padding:1px 5px; border-radius:4px; margin-left:5px; vertical-align:middle;
+    display:none;
+  }
+  .pr-badge.show { display:inline; }
+
+  /* CONTROLS */
+  .ex-controls {
+    padding:0 14px 12px;
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  }
+  .ctrl-group { display:flex; align-items:center; gap:4px; }
+  .ctrl-label { font-size:10px; color:var(--text3); }
+  .set-btn {
+    width:26px; height:26px; border-radius:7px;
+    border:1px solid var(--border2); background:var(--bg2);
+    font-size:16px; font-weight:300; color:var(--text);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:background .15s;
+  }
+  .set-btn:active { background:var(--bg3); }
+  .set-val { font-size:14px; font-weight:500; min-width:18px; text-align:center; font-family:'DM Mono',monospace; }
+  .rep-input {
+    width:48px; height:28px; border-radius:7px;
+    border:1px solid var(--border2); background:var(--bg2);
+    font-size:13px; font-weight:500; text-align:center;
+    color:var(--text); font-family:'DM Mono',monospace;
+    outline:none;
+  }
+  .rep-input:focus { border-color:var(--teal-mid); }
+  .feel-group { display:flex; gap:3px; margin-left:auto; }
+  .feel-btn {
+    width:26px; height:26px; border-radius:7px;
+    border:1px solid var(--border); background:var(--bg2);
+    font-size:11px; font-weight:500; color:var(--text2);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:all .15s;
+  }
+  .feel-btn.selected-1 { background:var(--teal-light); color:var(--teal); border-color:var(--teal-mid); }
+  .feel-btn.selected-2 { background:var(--amber-light); color:var(--amber); border-color:var(--amber); }
+  .feel-btn.selected-3 { background:var(--coral-light); color:var(--coral); border-color:var(--coral); }
+  .done-check {
+    width:26px; height:26px; border-radius:7px;
+    border:1px solid var(--border2); background:var(--bg2);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:all .2s; flex-shrink:0;
+  }
+  .done-check.checked { background:var(--teal-mid); border-color:var(--teal-mid); }
+  .done-check svg { opacity:0; transition:opacity .2s; }
+  .done-check.checked svg { opacity:1; }
+
+  /* TIMER CARD */
+  .timer-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:var(--radius); margin-bottom:8px;
+    padding:12px 14px; display:flex; align-items:center; gap:12px;
+  }
+  .timer-img {
+    width:52px; height:52px; border-radius:10px;
+    background:var(--amber-light); border:1px solid var(--border);
+    flex-shrink:0; overflow:hidden; display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+  .timer-img img { width:100%; height:100%; object-fit:cover; border-radius:9px; }
+  .timer-info { flex:1; }
+  .timer-name { font-size:14px; font-weight:500; margin-bottom:2px; }
+  .timer-sub { font-size:11px; color:var(--text2); }
+  .timer-last { font-size:10px; color:var(--text3); font-family:'DM Mono',monospace; margin-top:2px; }
+  .timer-display {
+    font-size:20px; font-weight:500; color:var(--amber);
+    font-family:'DM Mono',monospace; min-width:44px; text-align:right;
+    transition: color .3s;
+  }
+  .timer-display.running { color:var(--teal-mid); }
+  .timer-display.done-color { color:var(--teal); }
+  .timer-btn {
+    width:34px; height:34px; border-radius:10px;
+    background:var(--amber-light); border:1px solid var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:all .15s; flex-shrink:0;
+  }
+  .timer-btn:active { transform:scale(0.94); }
+  .timer-btn.running { background:var(--coral-light); border-color:var(--coral); }
+
+  /* CHECKLIST */
+  .check-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:var(--radius); margin-bottom:8px; overflow:hidden;
+  }
+  .check-card-title { padding:11px 14px 0; font-size:12px; font-weight:500; color:var(--text2); }
+  .check-row {
+    display:flex; align-items:center; gap:10px;
+    padding:9px 14px; border-bottom:1px solid var(--border);
+    cursor:pointer; transition:background .1s;
+  }
+  .check-row:last-child { border-bottom:none; }
+  .check-row:active { background:var(--bg2); }
+  .check-box {
+    width:18px; height:18px; border-radius:5px;
+    border:1.5px solid var(--border2); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    transition:all .2s;
+  }
+  .check-box.ticked { background:var(--teal-mid); border-color:var(--teal-mid); }
+  .check-box svg { opacity:0; transition:opacity .2s; }
+  .check-box.ticked svg { opacity:1; }
+  .check-text { font-size:13px; color:var(--text); transition:color .2s; }
+  .check-text.done-text { color:var(--text3); text-decoration:line-through; }
+
+  /* REST TIMER OVERLAY */
+  .rest-overlay {
+    display:none; position:fixed; bottom:90px; left:50%; transform:translateX(-50%);
+    background:var(--card); border:1px solid var(--border2);
+    border-radius:18px; padding:14px 20px;
+    min-width:220px; text-align:center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    z-index:100;
+    animation: slideUp .25s ease;
+  }
+  .rest-overlay.visible { display:block; }
+  @keyframes slideUp { from { opacity:0; transform:translateX(-50%) translateY(10px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+  .rest-label { font-size:11px; color:var(--text3); margin-bottom:4px; letter-spacing:.05em; text-transform:uppercase; }
+  .rest-count { font-size:36px; font-weight:500; font-family:'DM Mono',monospace; color:var(--text); margin-bottom:8px; }
+  .rest-count.urgent { color:var(--teal-mid); }
+  .rest-bar-wrap { height:3px; background:var(--bg3); border-radius:2px; margin-bottom:10px; }
+  .rest-bar { height:3px; background:var(--teal-mid); border-radius:2px; transition:width .1s linear; }
+  .rest-skip {
+    font-size:12px; color:var(--text2); cursor:pointer;
+    padding:5px 12px; border-radius:8px; border:1px solid var(--border2);
+    background:var(--bg2); display:inline-block;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+    width:100%; max-width:420px;
+    background:var(--card); border-top:1px solid var(--border);
+    padding:10px 20px 28px;
+    display:flex; gap:8px;
+  }
+  .nav-btn {
+    flex:1; padding:11px; border-radius:var(--radius-sm);
+    font-size:13px; font-weight:500; cursor:pointer;
+    text-align:center; border:1px solid var(--border2);
+    background:var(--bg2); color:var(--text);
+    transition:all .15s;
+  }
+  .nav-btn:active { transform:scale(0.97); }
+  .nav-btn.primary {
+    background:var(--teal-mid); color:#fff; border-color:var(--teal-mid);
+  }
+
+  /* HISTORY TAB */
+  .history-wrap { padding:14px 20px; display:none; }
+  .history-wrap.visible { display:block; }
+  .hist-title { font-size:16px; font-weight:500; margin-bottom:14px; }
+  .hist-empty { font-size:13px; color:var(--text3); text-align:center; padding:40px 0; }
+  .hist-entry {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:var(--radius); padding:12px 14px; margin-bottom:8px;
+  }
+  .hist-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+  .hist-date { font-size:13px; font-weight:500; }
+  .hist-session { font-size:11px; color:var(--text2); }
+  .hist-stars { display:flex; gap:3px; }
+  .hist-star { font-size:14px; color:var(--text3); }
+  .hist-star.lit { color:var(--streak); }
+  .hist-note { font-size:12px; color:var(--text2); margin-top:6px; font-style:italic; }
+
+  /* STREAK DETAIL */
+  .streak-detail {
+    display:none; background:var(--card); border:1px solid var(--border);
+    border-radius:var(--radius); margin:0 20px 14px; padding:16px;
+    text-align:center;
+  }
+  .streak-detail.visible { display:block; }
+  .streak-big { font-size:48px; margin-bottom:4px; }
+  .streak-num { font-size:32px; font-weight:600; color:var(--amber); font-family:'DM Mono',monospace; }
+  .streak-sub { font-size:12px; color:var(--text2); margin-top:4px; }
+
+  /* NOTES */
+  .notes-wrap { padding:0 20px 14px; }
+  .notes-input {
+    width:100%; border-radius:var(--radius-sm);
+    border:1px solid var(--border2); background:var(--bg2);
+    color:var(--text); font-family:'DM Sans',sans-serif;
+    font-size:13px; padding:10px 12px; resize:none;
+    outline:none; line-height:1.5;
+  }
+  .notes-input:focus { border-color:var(--teal-mid); }
+  .notes-label { font-size:11px; color:var(--text3); margin-bottom:6px; letter-spacing:.04em; text-transform:uppercase; }
+
+  /* PAGE VISIBILITY */
+  .session-page { display:none; }
+  .session-page.visible { display:block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="app-name">Workouts</div>
+    <div class="streak-pill" onclick="toggleStreakDetail()">
+      <span class="streak-flame">🔥</span>
+      <span id="streak-count">0</span> week streak
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab" id="tab-a" onclick="switchTab('a')">Session A</div>
+    <div class="tab" id="tab-b" onclick="switchTab('b')">Session B</div>
+    <div class="tab" id="tab-hist" onclick="switchTab('hist')">History</div>
+  </div>
+</div>
+
+<div id="streak-detail-box" class="streak-detail">
+  <div class="streak-big">🔥</div>
+  <div class="streak-num" id="streak-big-num">0</div>
+  <div class="streak-sub" id="streak-sub-text">Complete both sessions this week to start your streak</div>
+</div>
+
+<!-- SESSION A -->
+<div id="page-a" class="session-page">
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="prog-a-label">Block 1 of 4</span>
+      <span id="prog-a-pct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-a-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- WARM-UP -->
+  <div class="section">
+    <div class="section-label">Warm-up <span>· 8 min</span></div>
+    <div class="check-card">
+      <div class="check-card-title">Tick off as you go</div>
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Wrist circles + CARs · 2 min</div>
+      </div>
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Cat-cow + thoracic rotation · 2 min</div>
+      </div>
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Glute bridges · 2 × 15</div>
+      </div>
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Jumping jacks · 2 min</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HANDSTAND -->
+  <div class="section">
+    <div class="section-label">Handstand conditioning <span>· 12 min</span></div>
+
+    <div class="ex-card" id="a-ex-1">
+      <div class="ex-top">
+        <div class="ex-img" onclick="replaceImage(this)" title="Tap to add image">
+          <div class="ex-img-label">Tap to<br>add image</div>
+          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Hollow body hold <span class="pr-badge" id="pr-a1">PR</span></div>
+          <div class="ex-meta">4 sets · 20–30 sec</div>
+          <div class="ex-last" id="last-a1">Last: —</div>
+        </div>
+      </div>
+      <div class="ex-controls">
+        <div class="ctrl-group">
+          <div class="set-btn" onclick="adjSet('a1',-1)">−</div>
+          <div class="set-val" id="sets-a1">0</div>
+          <div class="set-btn" onclick="adjSet('a1',1)">+</div>
+          <div class="ctrl-label" style="margin-left:2px">sets</div>
+        </div>
+        <div class="ctrl-group">
+          <input class="rep-input" id="reps-a1" type="number" min="1" value="" placeholder="sec" onchange="checkPR('a1')">
+          <div class="ctrl-label">sec</div>
+        </div>
+        <div class="feel-group">
+          <div class="feel-btn" onclick="setFeel('a1',1,this)">1</div>
+          <div class="feel-btn" onclick="setFeel('a1',2,this)">2</div>
+          <div class="feel-btn" onclick="setFeel('a1',3,this)">3</div>
+        </div>
+        <div class="done-check" onclick="markDone('a-ex-1',this,'a1')" title="Mark done">
+          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card" id="a-ex-2">
+      <div class="ex-top">
+        <div class="ex-img" onclick="replaceImage(this)" title="Tap to add image">
+          <div class="ex-img-label">Tap to<br>add image</div>
+          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Pike push-ups <span class="pr-badge" id="pr-a2">PR</span></div>
+          <div class="ex-meta">3 sets · 8–10 reps</div>
+          <div class="ex-last" id="last-a2">Last: —</div>
+        </div>
+      </div>
+      <div class="ex-controls">
+        <div class="ctrl-group">
+          <div class="set-btn" onclick="adjSet('a2',-1)">−</div>
+          <div class="set-val" id="sets-a2">0</div>
+          <div class="set-btn" onclick="adjSet('a2',1)">+</div>
+          <div class="ctrl-label" style="margin-left:2px">sets</div>
+        </div>
+        <div class="ctrl-group">
+          <input class="rep-input" id="reps-a2" type="number" min="1" value="" placeholder="reps" onchange="checkPR('a2')">
+          <div class="ctrl-label">reps</div>
+        </div>
+        <div class="feel-group">
+          <div class="feel-btn" onclick="setFeel('a2',1,this)">1</div>
+          <div class="feel-btn" onclick="setFeel('a2',2,this)">2</div>
+          <div class="feel-btn" onclick="setFeel('a2',3,this)">3</div>
+        </div>
+        <div class="done-check" onclick="markDone('a-ex-2',this,'a2')">
+          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card" id="a-ex-3">
+      <div class="ex-top">
+        <div class="ex-img" onclick="replaceImage(this)" title="Tap to add image">
+          <div class="ex-img-label">Tap to<br>add image</div>
+          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Wall handstand hold <span class="pr-badge" id="pr-a3">PR</span></div>
+          <div class="ex-meta">3 sets · 20–30 sec (chest to wall)</div>
+          <div class="ex-last" id="last-a3">Last: —</div>
+        </div>
+      </div>
+      <div class="ex-controls">
+        <div class="ctrl-group">
+          <div class="set-btn" onclick="adjSet('a3',-1)">−</div>
+          <div class="set-val" id="sets-a3">0</div>
+          <div class="set-btn" onclick="adjSet('a3',1)">+</div>
+          <div class="ctrl-label" style="margin-left:2px">sets</div>
+        </div>
+        <div class="ctrl-group">
+          <input class="rep-input" id="reps-a3" type="number" min="1" value="" placeholder="sec" onchange="checkPR('a3')">
+          <div class="ctrl-label">sec</div>
+        </div>
+        <div class="feel-group">
+          <div class="feel-btn" onclick="setFeel('a3',1,this)">1</div>
+          <div class="feel-btn" onclick="setFeel('a3',2,this)">2</div>
+          <div class="feel-btn" onclick="setFeel('a3',3,this)">3</div>
+        </div>
+        <div class="done-check" onclick="markDone('a-ex-3',this,'a3')">
+          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABS -->
+  <div class="section">
+    <div class="section-label">Abs — anti-extension <span>· 15 min</span></div>
+
+    <div class="ex-card" id="a-ex-4">
+      <div class="ex-top">
+        <div class="ex-img" onclick="replaceImage(this)">
+          <div class="ex-img-label">Tap to<br>add image</div>
+          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Dead bug <span class="pr-badge" id="pr-a4">PR</span></div>
+          <div class="ex-meta">3 sets · 10 reps per side</div>
+          <div class="ex-last" id="last-a4">Last: —</div>
+        </div>
+      </div>
+      <div class="ex-controls">
+        <div class="ctrl-group">
+          <div class="set-btn" onclick="adjSet('a4',-1)">−</div>
+          <div class="set-val" id="sets-a4">0</div>
+          <div class="set-btn" onclick="adjSet('a4',1)">+</div>
+          <div class="ctrl-label" style="margin-left:2px">sets</div>
+        </div>
+        <div class="ctrl-group">
+          <input class="rep-input" id="reps-a4" type="number" min="1" value="" placeholder="reps" onchange="checkPR('a4')">
+          <div class="ctrl-label">reps</div>
+        </div>
+        <div class="feel-group">
+          <div class="feel-btn" onclick="setFeel('a4',1,this)">1</div>
+          <div class="feel-btn" onclick="setFeel('a4',2,this)">2</div>
+          <div class="feel-btn" onclick="setFeel('a4',3,this)">3</div>
+        </div>
+        <div class="done-check" onclick="markDone('a-ex-4',this,'a4')">
+          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-card" id="a-timer-1">
+      <div class="timer-img" onclick="replaceImage(this)">
+        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
+        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+      </div>
+      <div class="timer-info">
+        <div class="timer-name">Plank hold</div>
+        <div class="timer-sub">3 sets · 25 sec · Posterior tilt</div>
+        <div class="timer-last" id="last-at1">Last: —</div>
+      </div>
+      <div class="timer-display" id="td-at1">0:25</div>
+      <div class="timer-btn" id="tb-at1" onclick="toggleTimer('at1',25)">
+        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+      </div>
+    </div>
+
+    <div class="ex-card" id="a-ex-5">
+      <div class="ex-top">
+        <div class="ex-img" onclick="replaceImage(this)">
+          <div class="ex-img-label">Tap to<br>add image</div>
+          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Leg raises <span class="pr-badge" id="pr-a5">PR</span></div>
+          <div class="ex-meta">3 sets · 10 reps</div>
+          <div class="ex-last" id="last-a5">Last: —</div>
+        </div>
+      </div>
+      <div class="ex-controls">
+        <div class="ctrl-group">
+          <div class="set-btn" onclick="adjSet('a5',-1)">−</div>
+          <div class="set-val" id="sets-a5">0</div>
+          <div class="set-btn" onclick="adjSet('a5',1)">+</div>
+          <div class="ctrl-label" style="margin-left:2px">sets</div>
+        </div>
+        <div class="ctrl-group">
+          <input class="rep-input" id="reps-a5" type="number" min="1" value="" placeholder="reps" onchange="checkPR('a5')">
+          <div class="ctrl-label">reps</div>
+        </div>
+        <div class="feel-group">
+          <div class="feel-btn" onclick="setFeel('a5',1,this)">1</div>
+          <div class="feel-btn" onclick="setFeel('a5',2,this)">2</div>
+          <div class="feel-btn" onclick="setFeel('a5',3,this)">3</div>
+        </div>
+        <div class="done-check" onclick="markDone('a-ex-5',this,'a5')">
+          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUADS -->
+  <div class="section">
+    <div class="section-label">Quad strength <span>· 18 min</span></div>
+
+    <div class="ex-card" id="a-ex-6">
+      <div class="ex-top">
+        <div class="ex-img" onclick="replaceImage(this)">
+          <div class="ex-img-label">Tap to<br>add image</div>
+          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Bulgarian split squat <span class="pr-badge" id="pr-a6">PR</span></div>
+          <div class="ex-meta">3 sets · 8 reps per leg</div>
+          <div class="ex-last" id="last-a6">Last: —</div>
+        </div>
+      </div>
+      <div class="ex-controls">
+        <div class="ctrl-group">
+          <div class="set-btn" onclick="adjSet('a6',-1)">−</div>
+          <div class="set-val" id="sets-a6">0</div>
+          <div class="set-btn" onclick="adjSet('a6',1)">+</div>
+          <div class="ctrl-label" style="margin-left:2px">sets</div>
+        </div>
+        <div class="ctrl-group">
+          <input class="rep-input" id="reps-a6" type="number" min="1" value="" placeholder="reps" onchange="checkPR('a6')">
+          <div class="ctrl-label">reps</div>
+        </div>
+        <div class="feel-group">
+          <div class="feel-btn" onclick="setFeel('a6',1,this)">1</div>
+          <div class="feel-btn" onclick="setFeel('a6',2,this)">2</div>
+          <div class="feel-btn" onclick="setFeel('a6',3,this)">3</div>
+        </div>
+        <div class="done-check" onclick="markDone('a-ex-6',this,'a6')">
+          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card" id="a-ex-7">
+      <div class="ex-top">
+        <div class="ex-img" onclick="replaceImage(this)">
+          <div class="ex-img-label">Tap to<br>add image</div>
+          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Slow eccentric squat <span class="pr-badge" id="pr-a7">PR</span></div>
+          <div class="ex-meta">3 sets · 10 reps · 4 sec descent</div>
+          <div class="ex-last" id="last-a7">Last: —</div>
+        </div>
+      </div>
+      <div class="ex-controls">
+        <div class="ctrl-group">
+          <div class="set-btn" onclick="adjSet('a7',-1)">−</div>
+          <div class="set-val" id="sets-a7">0</div>
+          <div class="set-btn" onclick="adjSet('a7',1)">+</div>
+          <div class="ctrl-label" style="margin-left:2px">sets</div>
+        </div>
+        <div class="ctrl-group">
+          <input class="rep-input" id="reps-a7" type="number" min="1" value="" placeholder="reps" onchange="checkPR('a7')">
+          <div class="ctrl-label">reps</div>
+        </div>
+        <div class="feel-group">
+          <div class="feel-btn" onclick="setFeel('a7',1,this)">1</div>
+          <div class="feel-btn" onclick="setFeel('a7',2,this)">2</div>
+          <div class="feel-btn" onclick="setFeel('a7',3,this)">3</div>
+        </div>
+        <div class="done-check" onclick="markDone('a-ex-7',this,'a7')">
+          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-card" id="a-timer-2">
+      <div class="timer-img" onclick="replaceImage(this)">
+        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
+        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+      </div>
+      <div class="timer-info">
+        <div class="timer-name">Wall sit</div>
+        <div class="timer-sub">3 sets · 40 sec · Hips at 90°</div>
+        <div class="timer-last" id="last-at2">Last: —</div>
+      </div>
+      <div class="timer-display" id="td-at2">0:40</div>
+      <div class="timer-btn" id="tb-at2" onclick="toggleTimer('at2',40)">
+        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- COOL DOWN -->
+  <div class="section">
+    <div class="section-label">Cool-down <span>· 7 min</span></div>
+    <div class="check-card">
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Child's pose + lat stretch · 90 sec</div>
+      </div>
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Supine twist · 60 sec per side</div>
+      </div>
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Quad stretch · 60 sec per leg</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes-wrap" style="margin-top:14px">
+    <div class="notes-label">Session notes</div>
+    <textarea class="notes-input" id="notes-a" rows="2" placeholder="How did it feel overall?"></textarea>
+  </div>
+
+</div>
+
+<!-- SESSION B -->
+<div id="page-b" class="session-page">
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="prog-b-label">Block 1 of 4</span>
+      <span id="prog-b-pct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-b-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- WARM-UP B -->
+  <div class="section">
+    <div class="section-label">Warm-up <span>· 7 min</span></div>
+    <div class="check-card">
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Wrist prep + shoulder CARs · 2 min</div>
+      </div>
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Hip circles + leg swings · 2 min</div>
+      </div>
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">World's greatest stretch · 3 min</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HANDSTAND SKILL -->
+  <div class="section">
+    <div class="section-label">Handstand skill <span>· 15 min</span></div>
+
+    <div class="ex-card" id="b-ex-1">
+      <div class="ex-top">
+        <div class="ex-img" onclick="replaceImage(this)">
+          <div class="ex-img-label">Tap to<br>add image</div>
+          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Shoulder overhead stretch <span class="pr-badge" id="pr-b1">PR</span></div>
+          <div class="ex-meta">2 × 60 sec</div>
+          <div class="ex-last" id="last-b1">Last: —</div>
+        </div>
+      </div>
+      <div class="ex-controls">
+        <div class="ctrl-group">
+          <div class="set-btn" onclick="adjSet('b1',-1)">−</div>
+          <div class="set-val" id="sets-b1">0</div>
+          <div class="set-btn" onclick="adjSet('b1',1)">+</div>
+          <div class="ctrl-label" style="margin-left:2px">sets</div>
+        </div>
+        <div class="feel-group">
+          <div class="feel-btn" onclick="setFeel('b1',1,this)">1</div>
+          <div class="feel-btn" onclick="setFeel('b1',2,this)">2</div>
+          <div class="feel-btn" onclick="setFeel('b1',3,this)">3</div>
+        </div>
+        <div class="done-check" onclick="markDone('b-ex-1',this,'b1')">
+          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-card" id="b-ex-2">
+      <div class="ex-top">
+        <div class="ex-img" onclick="replaceImage(this)">
+          <div class="ex-img-label">Tap to<br>add image</div>
+          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Kick-up attempts <span class="pr-badge" id="pr-b2">PR</span></div>
+          <div class="ex-meta">15–20 attempts · reset between each</div>
+          <div class="ex-last" id="last-b2">Last: —</div>
+        </div>
+      </div>
+      <div class="ex-controls">
+        <div class="ctrl-group">
+          <div class="set-btn" onclick="adjSet('b2',-1)">−</div>
+          <div class="set-val" id="sets-b2">0</div>
+          <div class="set-btn" onclick="adjSet('b2',1)">+</div>
+          <div class="ctrl-label" style="margin-left:2px">attempts</div>
+        </div>
+        <div class="feel-group">
+          <div class="feel-btn" onclick="setFeel('b2',1,this)">1</div>
+          <div class="feel-btn" onclick="setFeel('b2',2,this)">2</div>
+          <div class="feel-btn" onclick="setFeel('b2',3,this)">3</div>
+        </div>
+        <div class="done-check" onclick="markDone('b-ex-2',this,'b2')">
+          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-card">
+      <div class="timer-img" onclick="replaceImage(this)">
+        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
+        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+      </div>
+      <div class="timer-info">
+        <div class="timer-name">Chest-to-wall hold</div>
+        <div class="timer-sub">3 sets · 25 sec · Squeeze glutes</div>
+        <div class="timer-last" id="last-bt1">Last: —</div>
+      </div>
+      <div class="timer-display" id="td-bt1">0:25</div>
+      <div class="timer-btn" id="tb-bt1" onclick="toggleTimer('bt1',25)">
+        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPLITS -->
+  <div class="section">
+    <div class="section-label">Splits + hip flexibility <span>· 25 min</span></div>
+
+    <div class="timer-card">
+      <div class="timer-img" onclick="replaceImage(this)">
+        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
+        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+      </div>
+      <div class="timer-info">
+        <div class="timer-name">Low lunge PNF</div>
+        <div class="timer-sub">3 rounds per side · 20s hold + 6s contract + 30s deepen</div>
+        <div class="timer-last" id="last-bt2">Last: —</div>
+      </div>
+      <div class="timer-display" id="td-bt2">0:20</div>
+      <div class="timer-btn" id="tb-bt2" onclick="toggleTimer('bt2',20)">
+        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+      </div>
+    </div>
+
+    <div class="timer-card">
+      <div class="timer-img" onclick="replaceImage(this)">
+        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
+        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+      </div>
+      <div class="timer-info">
+        <div class="timer-name">Seated hamstring PNF</div>
+        <div class="timer-sub">3 rounds per side</div>
+        <div class="timer-last" id="last-bt3">Last: —</div>
+      </div>
+      <div class="timer-display" id="td-bt3">0:20</div>
+      <div class="timer-btn" id="tb-bt3" onclick="toggleTimer('bt3',20)">
+        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+      </div>
+    </div>
+
+    <div class="timer-card">
+      <div class="timer-img" onclick="replaceImage(this)">
+        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
+        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+      </div>
+      <div class="timer-info">
+        <div class="timer-name">Active split lowering</div>
+        <div class="timer-sub">3 × 30 sec per side</div>
+        <div class="timer-last" id="last-bt4">Last: —</div>
+      </div>
+      <div class="timer-display" id="td-bt4">0:30</div>
+      <div class="timer-btn" id="tb-bt4" onclick="toggleTimer('bt4',30)">
+        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILITY -->
+  <div class="section">
+    <div class="section-label">Mobility + lower back <span>· 13 min</span></div>
+    <div class="check-card">
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">90/90 hip stretch · 90 sec per side</div>
+      </div>
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Pigeon pose · 90 sec per side</div>
+      </div>
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Supine lower back rock · 2 min</div>
+      </div>
+      <div class="check-row" onclick="toggleCheck(this)">
+        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="check-text">Passive hold in deepest stretch · 3 min</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes-wrap" style="margin-top:14px">
+    <div class="notes-label">Session notes</div>
+    <textarea class="notes-input" id="notes-b" rows="2" placeholder="How did it feel overall?"></textarea>
+  </div>
+
+</div>
+
+<!-- HISTORY -->
+<div id="page-hist" class="session-page">
+  <div class="history-wrap visible" id="hist-content">
+    <div class="hist-title">Session history</div>
+    <div id="hist-list"><div class="hist-empty">No sessions logged yet.<br>Complete a session to see your history.</div></div>
+  </div>
+</div>
+
+<!-- REST OVERLAY -->
+<div class="rest-overlay" id="rest-overlay">
+  <div class="rest-label">Rest</div>
+  <div class="rest-count" id="rest-count">60</div>
+  <div class="rest-bar-wrap"><div class="rest-bar" id="rest-bar" style="width:100%"></div></div>
+  <div class="rest-skip" onclick="skipRest()">Skip</div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav" id="bottom-nav">
+  <div class="nav-btn" id="btn-reset" onclick="resetSession()">Reset</div>
+  <div class="nav-btn primary" id="btn-complete" onclick="completeSession()">Complete session</div>
+</div>
+
+<script>
+  const state = JSON.parse(localStorage.getItem('wo-state') || '{}');
+  let currentTab = 'a';
+  let sets = {};
+  let feels = {};
+  let timers = {};
+  let restTimer = null;
+  let restRemaining = 0;
+  let restTotal = 60;
+  let activeHoldTimer = null;
+
+  const REST_DURATION = 60;
+
+  function save() { localStorage.setItem('wo-state', JSON.stringify(state)); }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    ['a','b','hist'].forEach(t => {
+      document.getElementById('page-'+t).classList.toggle('visible', t === tab);
+      document.getElementById('tab-'+t).className = 'tab' + (t === tab ? (t === 'a' ? ' active-a' : t === 'b' ? ' active-b' : ' active-a') : '');
+    });
+    document.getElementById('bottom-nav').style.display = tab === 'hist' ? 'none' : 'flex';
+    if (tab === 'hist') renderHistory();
+  }
+
+  function toggleCheck(row) {
+    const box = row.querySelector('.check-box');
+    const text = row.querySelector('.check-text');
+    box.classList.toggle('ticked');
+    text.classList.toggle('done-text');
+    updateProgress();
+  }
+
+  function adjSet(id, delta) {
+    sets[id] = Math.max(0, (sets[id] || 0) + delta);
+    document.getElementById('sets-' + id).textContent = sets[id];
+  }
+
+  function setFeel(id, val, btn) {
+    feels[id] = val;
+    const group = btn.closest('.feel-group');
+    group.querySelectorAll('.feel-btn').forEach((b, i) => {
+      b.className = 'feel-btn' + (i+1 === val ? ' selected-'+val : '');
+    });
+  }
+
+  function checkPR(id) {
+    const val = parseInt(document.getElementById('reps-' + id)?.value);
+    const key = 'pr-' + id;
+    const prev = state.prs?.[id] || 0;
+    const badge = document.getElementById('pr-' + id);
+    if (!badge) return;
+    if (val > prev) {
+      badge.classList.add('show');
+      if (!state.prs) state.prs = {};
+      state.prs[id] = val;
+      save();
+    }
+  }
+
+  function markDone(cardId, btn, exId) {
+    const card = document.getElementById(cardId);
+    const isDone = card.classList.toggle('completed');
+    btn.classList.toggle('checked', isDone);
+    if (isDone) startRestTimer();
+    updateProgress();
+  }
+
+  function replaceImage(imgDiv) {
+    imgDiv.querySelector('input[type=file]').click();
+  }
+
+  function loadImage(event, imgDiv) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      imgDiv.innerHTML = '<img src="' + e.target.result + '" alt="exercise">';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function toggleTimer(id, duration) {
+    const display = document.getElementById('td-' + id);
+    const btn = document.getElementById('tb-' + id);
+    if (timers[id]) {
+      clearInterval(timers[id]);
+      timers[id] = null;
+      display.classList.remove('running');
+      btn.classList.remove('running');
+      btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>';
+      display.textContent = '0:' + String(duration).padStart(2,'0');
+      return;
+    }
+    let remaining = duration;
+    display.classList.add('running');
+    btn.classList.add('running');
+    btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="8" rx="1" fill="var(--coral)"/><rect x="7" y="2" width="3" height="8" rx="1" fill="var(--coral)"/></svg>';
+    timers[id] = setInterval(() => {
+      remaining--;
+      const m = Math.floor(remaining / 60);
+      const s = remaining % 60;
+      display.textContent = m + ':' + String(s).padStart(2,'0');
+      if (remaining <= 0) {
+        clearInterval(timers[id]);
+        timers[id] = null;
+        display.classList.remove('running');
+        display.classList.add('done-color');
+        btn.classList.remove('running');
+        btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="var(--teal-mid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        setTimeout(() => {
+          display.classList.remove('done-color');
+          display.textContent = '0:' + String(duration).padStart(2,'0');
+          btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>';
+        }, 2000);
+        startRestTimer();
+      }
+    }, 1000);
+  }
+
+  function startRestTimer() {
+    if (restTimer) { clearInterval(restTimer); }
+    restRemaining = REST_DURATION;
+    restTotal = REST_DURATION;
+    const overlay = document.getElementById('rest-overlay');
+    const countEl = document.getElementById('rest-count');
+    const barEl = document.getElementById('rest-bar');
+    overlay.classList.add('visible');
+    countEl.textContent = restRemaining;
+    barEl.style.width = '100%';
+    countEl.classList.remove('urgent');
+    restTimer = setInterval(() => {
+      restRemaining--;
+      countEl.textContent = restRemaining;
+      barEl.style.width = Math.round((restRemaining / restTotal) * 100) + '%';
+      if (restRemaining <= 10) countEl.classList.add('urgent');
+      if (restRemaining <= 0) skipRest();
+    }, 1000);
+  }
+
+  function skipRest() {
+    if (restTimer) { clearInterval(restTimer); restTimer = null; }
+    document.getElementById('rest-overlay').classList.remove('visible');
+  }
+
+  function updateProgress() {
+    const page = currentTab === 'a' ? 'page-a' : 'page-b';
+    const cards = document.querySelectorAll('#' + page + ' .ex-card, #' + page + ' .timer-card');
+    const done = document.querySelectorAll('#' + page + ' .ex-card.completed');
+    const pct = cards.length ? Math.round((done.length / cards.length) * 100) : 0;
+    const fillId = 'prog-' + currentTab + '-fill';
+    const pctId = 'prog-' + currentTab + '-pct';
+    const labelId = 'prog-' + currentTab + '-label';
+    if (document.getElementById(fillId)) {
+      document.getElementById(fillId).style.width = pct + '%';
+      document.getElementById(pctId).textContent = pct + '%';
+      document.getElementById(labelId).textContent = done.length + ' of ' + cards.length + ' exercises';
+    }
+  }
+
+  function loadLastSession() {
+    const history = state.history || [];
+    const lastA = [...history].reverse().find(h => h.session === 'a');
+    const lastB = [...history].reverse().find(h => h.session === 'b');
+    const last = currentTab === 'a' ? lastA : lastB;
+    if (!last) return;
+    Object.keys(last.exercises || {}).forEach(id => {
+      const el = document.getElementById('last-' + id);
+      if (el) {
+        const ex = last.exercises[id];
+        el.textContent = 'Last: ' + (ex.reps ? ex.reps + (ex.unit||'') : '') + (ex.sets ? ' · ' + ex.sets + ' sets' : '') + (ex.feel ? ' · felt ' + ex.feel : '');
+      }
+    });
+  }
+
+  function completeSession() {
+    const exercises = {};
+    document.querySelectorAll('#page-' + currentTab + ' .ex-card').forEach(card => {
+      const id = card.id.replace(/[ab]-ex-/, currentTab === 'a' ? 'a' : 'b');
+      const exKey = card.id.replace('a-ex-','a').replace('b-ex-','b');
+      const repsEl = card.querySelector('.rep-input');
+      const setsEl = card.querySelector('.set-val');
+      const feel = feels[exKey] || null;
+      if (repsEl || setsEl) {
+        exercises[exKey] = {
+          reps: repsEl ? repsEl.value : null,
+          sets: setsEl ? parseInt(setsEl.textContent) : null,
+          feel: feel,
+          unit: repsEl?.placeholder || ''
+        };
+      }
+    });
+
+    const notesEl = document.getElementById('notes-' + currentTab);
+    const entry = {
+      date: new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}),
+      session: currentTab,
+      exercises,
+      notes: notesEl?.value || '',
+      ts: Date.now()
+    };
+    if (!state.history) state.history = [];
+    state.history.push(entry);
+    updateStreak();
+    save();
+    alert('Session saved! Great work.');
+  }
+
+  function updateStreak() {
+    if (!state.history) return;
+    const weeks = {};
+    state.history.forEach(h => {
+      const d = new Date(h.ts);
+      const week = getWeekKey(d);
+      if (!weeks[week]) weeks[week] = new Set();
+      weeks[week].add(h.session);
+    });
+    let streak = 0;
+    const now = new Date();
+    let wk = getWeekKey(now);
+    while (weeks[wk] && weeks[wk].size >= 1) {
+      streak++;
+      const d = new Date(now);
+      d.setDate(d.getDate() - 7 * streak);
+      wk = getWeekKey(d);
+    }
+    state.streak = streak;
+    renderStreak();
+  }
+
+  function getWeekKey(d) {
+    const jan1 = new Date(d.getFullYear(), 0, 1);
+    const week = Math.ceil(((d - jan1) / 86400000 + jan1.getDay() + 1) / 7);
+    return d.getFullYear() + '-W' + week;
+  }
+
+  function renderStreak() {
+    const s = state.streak || 0;
+    document.getElementById('streak-count').textContent = s;
+    document.getElementById('streak-big-num').textContent = s;
+    document.getElementById('streak-sub-text').textContent = s === 0
+      ? 'Complete a session this week to start your streak'
+      : s === 1 ? 'Keep going — come back next week!'
+      : s + ' weeks in a row. Keep the flame alive!';
+    const pill = document.querySelector('.streak-pill .streak-flame');
+    if (s >= 8) pill.textContent = '🔥🔥';
+    else if (s >= 4) pill.textContent = '🔥';
+    else pill.textContent = '🔥';
+  }
+
+  function toggleStreakDetail() {
+    document.getElementById('streak-detail-box').classList.toggle('visible');
+  }
+
+  function renderHistory() {
+    const history = (state.history || []).slice().reverse();
+    const list = document.getElementById('hist-list');
+    if (!history.length) {
+      list.innerHTML = '<div class="hist-empty">No sessions logged yet.<br>Complete a session to see your history.</div>';
+      return;
+    }
+    list.innerHTML = history.map(h => {
+      const label = h.session === 'a' ? 'Session A — Strength' : 'Session B — Mobility';
+      return '<div class="hist-entry"><div class="hist-row"><div><div class="hist-date">' + h.date + '</div><div class="hist-session">' + label + '</div></div></div>' + (h.notes ? '<div class="hist-note">' + h.notes + '</div>' : '') + '</div>';
+    }).join('');
+  }
+
+  function resetSession() {
+    if (!confirm('Reset this session?')) return;
+    document.querySelectorAll('#page-' + currentTab + ' .ex-card').forEach(c => c.classList.remove('completed'));
+    document.querySelectorAll('#page-' + currentTab + ' .done-check').forEach(c => c.classList.remove('checked'));
+    document.querySelectorAll('#page-' + currentTab + ' .set-val').forEach(el => el.textContent = '0');
+    document.querySelectorAll('#page-' + currentTab + ' .rep-input').forEach(el => el.value = '');
+    document.querySelectorAll('#page-' + currentTab + ' .feel-btn').forEach(el => el.className = 'feel-btn');
+    document.querySelectorAll('#page-' + currentTab + ' .check-box').forEach(b => b.classList.remove('ticked'));
+    document.querySelectorAll('#page-' + currentTab + ' .check-text').forEach(t => t.classList.remove('done-text'));
+    const notes = document.getElementById('notes-' + currentTab);
+    if (notes) notes.value = '';
+    sets = {}; feels = {};
+    updateProgress();
+  }
+
+  renderStreak();
+  switchTab('a');
+  setTimeout(loadLastSession, 100);
+</script>
+</body>
+</html>
