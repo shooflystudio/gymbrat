@@ -2,1210 +2,959 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Workouts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Practice</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
 
+:root {
+  --ink: #1c1a16;
+  --ink2: #5a5650;
+  --ink3: #9a9690;
+  --paper: #f5f2ec;
+  --paper2: #eceae3;
+  --paper3: #e0ddd5;
+  --card: #faf8f4;
+  --line: rgba(0,0,0,0.09);
+  --line2: rgba(0,0,0,0.14);
+  --teal: #0f6e56;
+  --teal-bg: #dff0ea;
+  --teal-mid: #1d9e75;
+  --blue: #1a5ea0;
+  --blue-bg: #ddeaf8;
+  --amber: #a86a0e;
+  --amber-bg: #fbecd9;
+  --coral: #8c3318;
+  --coral-bg: #f8e5de;
+  --purple: #4f46a0;
+  --purple-bg: #eceaf9;
+  --r: 14px;
+  --r-sm: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
   :root {
-    --bg: #f7f6f2;
-    --bg2: #eeecea;
-    --bg3: #e4e2de;
-    --card: #ffffff;
-    --border: rgba(0,0,0,0.08);
-    --border2: rgba(0,0,0,0.14);
-    --text: #1a1916;
-    --text2: #6b6960;
-    --text3: #a09e97;
-    --teal: #0f6e56;
-    --teal-light: #e1f5ee;
-    --teal-mid: #1d9e75;
-    --blue: #185fa5;
-    --blue-light: #e6f1fb;
-    --amber: #ba7517;
-    --amber-light: #faeeda;
-    --coral: #993c1d;
-    --coral-light: #faece7;
-    --streak: #ef9f27;
-    --radius: 14px;
-    --radius-sm: 8px;
+    --ink: #ede9e1; --ink2: #9a9690; --ink3: #5a5650;
+    --paper: #131210; --paper2: #1c1a17; --paper3: #242118;
+    --card: #181614; --line: rgba(255,255,255,0.07); --line2: rgba(255,255,255,0.12);
+    --teal: #1d9e75; --teal-bg: #0a2e22;
+    --blue: #4a9de0; --blue-bg: #0a1e36;
+    --amber: #e09030; --amber-bg: #2a1c06;
+    --coral: #d05030; --coral-bg: #2a0e06;
+    --purple: #8880e0; --purple-bg: #18163a;
   }
+}
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #141412;
-      --bg2: #1c1b18;
-      --bg3: #242320;
-      --card: #1e1d1a;
-      --border: rgba(255,255,255,0.07);
-      --border2: rgba(255,255,255,0.12);
-      --text: #f0ece4;
-      --text2: #9a9690;
-      --text3: #5a5850;
-      --teal: #1d9e75;
-      --teal-light: #0a2e22;
-      --teal-mid: #1d9e75;
-      --blue: #378add;
-      --blue-light: #0a1f36;
-      --amber: #ef9f27;
-      --amber-light: #2a1e06;
-      --coral: #d85a30;
-      --coral-light: #2a1008;
-      --streak: #ef9f27;
-    }
-  }
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  max-width: 430px;
+  margin: 0 auto;
+  padding-bottom: 88px;
+}
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    max-width: 420px;
-    margin: 0 auto;
-    padding-bottom: 100px;
-  }
+/* ── HEADER ── */
+.hdr {
+  padding: env(safe-area-inset-top, 48px) 20px 0;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 48px);
+  background: var(--paper);
+  position: sticky; top: 0; z-index: 60;
+  border-bottom: 1px solid var(--line);
+}
+.hdr-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:14px; }
+.hdr-title { font-family:'Instrument Serif',serif; font-size:28px; line-height:1; letter-spacing:-.3px; }
+.hdr-title em { font-style:italic; }
+.streak-btn {
+  display:flex; align-items:center; gap:5px;
+  background:var(--amber-bg); border:1px solid var(--amber);
+  border-radius:20px; padding:5px 11px;
+  font-size:12px; font-weight:500; color:var(--amber);
+  cursor:pointer; transition:transform .15s;
+  font-family:'DM Mono',monospace;
+}
+.streak-btn:active{transform:scale(.95)}
+.streak-flame{font-size:15px}
 
-  /* HEADER */
-  .header {
-    padding: 52px 20px 16px;
-    background: var(--bg);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    border-bottom: 1px solid var(--border);
-  }
-  .header-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
-  .app-name { font-size:22px; font-weight:600; letter-spacing:-0.5px; }
-  .streak-pill {
-    display:flex; align-items:center; gap:5px;
-    background: var(--amber-light);
-    border: 1px solid var(--amber);
-    border-radius:20px;
-    padding:4px 10px;
-    font-size:13px; font-weight:500; color:var(--amber);
-    cursor:pointer;
-    transition: transform .15s;
-  }
-  .streak-pill:active { transform:scale(0.96); }
-  .streak-flame { font-size:16px; }
+/* TABS */
+.tabs { display:flex; gap:5px; padding-bottom:12px; }
+.tab {
+  flex:1; padding:8px 6px; border-radius:var(--r-sm);
+  font-size:12px; font-weight:500; text-align:center;
+  border:1px solid var(--line2); color:var(--ink2);
+  background:transparent; cursor:pointer; transition:all .2s;
+  font-family:'DM Sans',sans-serif;
+}
+.tab.ta { background:var(--blue-bg); color:var(--blue); border-color:var(--blue); }
+.tab.tb { background:var(--teal-bg); color:var(--teal); border-color:var(--teal-mid); }
+.tab.th { background:var(--paper2); color:var(--ink2); border-color:var(--line2); }
+.tab.th.active-h { background:var(--paper3); color:var(--ink); border-color:var(--line2); }
 
-  /* TABS */
-  .tabs { display:flex; gap:6px; }
-  .tab {
-    flex:1; padding:8px 0; border-radius:var(--radius-sm);
-    font-size:13px; font-weight:500; text-align:center;
-    border:1px solid var(--border2); color:var(--text2);
-    background:transparent; cursor:pointer;
-    transition: all .2s;
-  }
-  .tab.active-a { background:var(--teal-light); color:var(--teal); border-color:var(--teal-mid); }
-  .tab.active-b { background:var(--blue-light); color:var(--blue); border-color:var(--blue); }
+/* PROGRESS */
+.prog-wrap { padding:12px 20px 0; }
+.prog-meta { display:flex; justify-content:space-between; font-size:11px; color:var(--ink3); margin-bottom:5px; font-family:'DM Mono',monospace; }
+.prog-track { height:2px; background:var(--paper3); border-radius:1px; }
+.prog-fill { height:2px; border-radius:1px; transition:width .5s cubic-bezier(.4,0,.2,1); }
 
-  /* PROGRESS */
-  .progress-wrap { padding:14px 20px 0; }
-  .progress-meta { display:flex; justify-content:space-between; font-size:11px; color:var(--text3); margin-bottom:6px; }
-  .progress-track { height:3px; background:var(--bg3); border-radius:2px; }
-  .progress-fill { height:3px; border-radius:2px; background:var(--teal-mid); transition:width .4s ease; }
+/* STREAK PANEL */
+.streak-panel {
+  display:none; margin:10px 20px 0;
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r); padding:20px; text-align:center;
+  animation:fadeIn .2s ease;
+}
+.streak-panel.open{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.streak-big{font-size:44px;margin-bottom:4px}
+.streak-n{font-family:'Instrument Serif',serif;font-size:42px;color:var(--amber);line-height:1}
+.streak-sub{font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.5}
 
-  /* SECTION */
-  .section { padding:18px 20px 0; }
-  .section-label {
-    font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
-    color:var(--text3); margin-bottom:10px; display:flex; align-items:center; gap:6px;
-  }
-  .section-label span { font-family:'DM Mono',monospace; }
+/* SECTION LABEL */
+.sec-label {
+  padding:16px 20px 6px;
+  font-size:10px; font-weight:500; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink3);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.sec-label span{font-family:'DM Mono',monospace}
 
-  /* EXERCISE CARD */
-  .ex-card {
-    background:var(--card); border:1px solid var(--border);
-    border-radius:var(--radius); margin-bottom:8px; overflow:hidden;
-    transition: opacity .3s;
-  }
-  .ex-card.completed { opacity:0.45; }
-  .ex-top { display:flex; gap:12px; padding:12px 14px; align-items:flex-start; }
-  .ex-img {
-    width:52px; height:52px; border-radius:10px;
-    background:var(--bg2); border:1px solid var(--border);
-    flex-shrink:0; overflow:hidden; display:flex; align-items:center; justify-content:center;
-    font-size:10px; color:var(--text3); text-align:center; line-height:1.3;
-    cursor:pointer; position:relative;
-  }
-  .ex-img img { width:100%; height:100%; object-fit:cover; border-radius:9px; }
-  .ex-img-label { font-size:9px; color:var(--text3); padding:4px; text-align:center; }
-  .ex-info { flex:1; min-width:0; }
-  .ex-name { font-size:14px; font-weight:500; margin-bottom:2px; line-height:1.3; }
-  .ex-meta { font-size:11px; color:var(--text2); }
-  .ex-last { font-size:10px; color:var(--text3); font-family:'DM Mono',monospace; margin-top:3px; }
-  .pr-badge {
-    font-size:9px; font-weight:600; background:var(--amber); color:#fff;
-    padding:1px 5px; border-radius:4px; margin-left:5px; vertical-align:middle;
-    display:none;
-  }
-  .pr-badge.show { display:inline; }
+/* ── CARDS ── */
+.card {
+  margin:0 12px 8px;
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r); overflow:hidden;
+  transition:opacity .3s;
+}
+.card.done{opacity:.38}
 
-  /* CONTROLS */
-  .ex-controls {
-    padding:0 14px 12px;
-    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
-  }
-  .ctrl-group { display:flex; align-items:center; gap:4px; }
-  .ctrl-label { font-size:10px; color:var(--text3); }
-  .set-btn {
-    width:26px; height:26px; border-radius:7px;
-    border:1px solid var(--border2); background:var(--bg2);
-    font-size:16px; font-weight:300; color:var(--text);
-    display:flex; align-items:center; justify-content:center;
-    cursor:pointer; transition:background .15s;
-  }
-  .set-btn:active { background:var(--bg3); }
-  .set-val { font-size:14px; font-weight:500; min-width:18px; text-align:center; font-family:'DM Mono',monospace; }
-  .rep-input {
-    width:48px; height:28px; border-radius:7px;
-    border:1px solid var(--border2); background:var(--bg2);
-    font-size:13px; font-weight:500; text-align:center;
-    color:var(--text); font-family:'DM Mono',monospace;
-    outline:none;
-  }
-  .rep-input:focus { border-color:var(--teal-mid); }
-  .feel-group { display:flex; gap:3px; margin-left:auto; }
-  .feel-btn {
-    width:26px; height:26px; border-radius:7px;
-    border:1px solid var(--border); background:var(--bg2);
-    font-size:11px; font-weight:500; color:var(--text2);
-    display:flex; align-items:center; justify-content:center; cursor:pointer;
-    transition:all .15s;
-  }
-  .feel-btn.selected-1 { background:var(--teal-light); color:var(--teal); border-color:var(--teal-mid); }
-  .feel-btn.selected-2 { background:var(--amber-light); color:var(--amber); border-color:var(--amber); }
-  .feel-btn.selected-3 { background:var(--coral-light); color:var(--coral); border-color:var(--coral); }
-  .done-check {
-    width:26px; height:26px; border-radius:7px;
-    border:1px solid var(--border2); background:var(--bg2);
-    display:flex; align-items:center; justify-content:center;
-    cursor:pointer; transition:all .2s; flex-shrink:0;
-  }
-  .done-check.checked { background:var(--teal-mid); border-color:var(--teal-mid); }
-  .done-check svg { opacity:0; transition:opacity .2s; }
-  .done-check.checked svg { opacity:1; }
+/* exercise card top */
+.card-top{display:flex;gap:12px;padding:12px 14px;align-items:flex-start}
+.c-img {
+  width:54px; height:54px; border-radius:10px;
+  background:var(--paper2); border:1px solid var(--line);
+  flex-shrink:0; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:9px; color:var(--ink3);
+  text-align:center; line-height:1.4;
+}
+.c-img img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.c-info{flex:1;min-width:0}
+.c-name{font-size:14px;font-weight:500;line-height:1.3;margin-bottom:2px}
+.c-meta{font-size:11px;color:var(--ink2)}
+.c-last{font-size:10px;color:var(--ink3);font-family:'DM Mono',monospace;margin-top:3px}
+.pr{font-size:9px;font-weight:500;background:var(--amber);color:#fff;padding:1px 5px;border-radius:4px;margin-left:5px;vertical-align:middle;display:none}
+.pr.on{display:inline}
 
-  /* TIMER CARD */
-  .timer-card {
-    background:var(--card); border:1px solid var(--border);
-    border-radius:var(--radius); margin-bottom:8px;
-    padding:12px 14px; display:flex; align-items:center; gap:12px;
-  }
-  .timer-img {
-    width:52px; height:52px; border-radius:10px;
-    background:var(--amber-light); border:1px solid var(--border);
-    flex-shrink:0; overflow:hidden; display:flex; align-items:center; justify-content:center;
-    cursor:pointer;
-  }
-  .timer-img img { width:100%; height:100%; object-fit:cover; border-radius:9px; }
-  .timer-info { flex:1; }
-  .timer-name { font-size:14px; font-weight:500; margin-bottom:2px; }
-  .timer-sub { font-size:11px; color:var(--text2); }
-  .timer-last { font-size:10px; color:var(--text3); font-family:'DM Mono',monospace; margin-top:2px; }
-  .timer-display {
-    font-size:20px; font-weight:500; color:var(--amber);
-    font-family:'DM Mono',monospace; min-width:44px; text-align:right;
-    transition: color .3s;
-  }
-  .timer-display.running { color:var(--teal-mid); }
-  .timer-display.done-color { color:var(--teal); }
-  .timer-btn {
-    width:34px; height:34px; border-radius:10px;
-    background:var(--amber-light); border:1px solid var(--amber);
-    display:flex; align-items:center; justify-content:center;
-    cursor:pointer; transition:all .15s; flex-shrink:0;
-  }
-  .timer-btn:active { transform:scale(0.94); }
-  .timer-btn.running { background:var(--coral-light); border-color:var(--coral); }
+/* controls */
+.card-ctrl{padding:0 14px 12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.adj{width:26px;height:26px;border-radius:7px;border:1px solid var(--line2);background:var(--paper2);font-size:16px;font-weight:300;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .1s}
+.adj:active{background:var(--paper3)}
+.val{font-size:14px;font-weight:500;min-width:18px;text-align:center;font-family:'DM Mono',monospace}
+.lbl{font-size:10px;color:var(--ink3);margin:0 2px}
+.rep{width:50px;height:28px;border-radius:7px;border:1px solid var(--line2);background:var(--paper2);font-size:13px;font-weight:500;text-align:center;color:var(--ink);font-family:'DM Mono',monospace;outline:none}
+.rep:focus{border-color:var(--teal-mid)}
+.feels{display:flex;gap:3px;margin-left:auto}
+.fb{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--paper2);font-size:11px;font-weight:500;color:var(--ink2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s}
+.fb.f1{background:var(--teal-bg);color:var(--teal);border-color:var(--teal-mid)}
+.fb.f2{background:var(--amber-bg);color:var(--amber);border-color:var(--amber)}
+.fb.f3{background:var(--coral-bg);color:var(--coral);border-color:var(--coral)}
+.ck{width:26px;height:26px;border-radius:7px;border:1px solid var(--line2);background:var(--paper2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0}
+.ck.on{background:var(--teal-mid);border-color:var(--teal-mid)}
+.ck svg{opacity:0;transition:opacity .2s}
+.ck.on svg{opacity:1}
 
-  /* CHECKLIST */
-  .check-card {
-    background:var(--card); border:1px solid var(--border);
-    border-radius:var(--radius); margin-bottom:8px; overflow:hidden;
-  }
-  .check-card-title { padding:11px 14px 0; font-size:12px; font-weight:500; color:var(--text2); }
-  .check-row {
-    display:flex; align-items:center; gap:10px;
-    padding:9px 14px; border-bottom:1px solid var(--border);
-    cursor:pointer; transition:background .1s;
-  }
-  .check-row:last-child { border-bottom:none; }
-  .check-row:active { background:var(--bg2); }
-  .check-box {
-    width:18px; height:18px; border-radius:5px;
-    border:1.5px solid var(--border2); flex-shrink:0;
-    display:flex; align-items:center; justify-content:center;
-    transition:all .2s;
-  }
-  .check-box.ticked { background:var(--teal-mid); border-color:var(--teal-mid); }
-  .check-box svg { opacity:0; transition:opacity .2s; }
-  .check-box.ticked svg { opacity:1; }
-  .check-text { font-size:13px; color:var(--text); transition:color .2s; }
-  .check-text.done-text { color:var(--text3); text-decoration:line-through; }
+/* TIMER CARD */
+.timer-card{margin:0 12px 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.t-img{width:54px;height:54px;border-radius:10px;background:var(--amber-bg);border:1px solid var(--line);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:9px;color:var(--ink3);text-align:center;line-height:1.4}
+.t-img img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.t-info{flex:1}
+.t-name{font-size:14px;font-weight:500;margin-bottom:2px}
+.t-sub{font-size:11px;color:var(--ink2)}
+.t-last{font-size:10px;color:var(--ink3);font-family:'DM Mono',monospace;margin-top:2px}
+.t-disp{font-size:22px;font-weight:500;color:var(--amber);font-family:'DM Mono',monospace;min-width:48px;text-align:right;transition:color .3s}
+.t-disp.run{color:var(--teal-mid)}
+.t-disp.fin{color:var(--teal)}
+.t-btn{width:36px;height:36px;border-radius:10px;background:var(--amber-bg);border:1px solid var(--amber);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;flex-shrink:0}
+.t-btn:active{transform:scale(.93)}
+.t-btn.run{background:var(--coral-bg);border-color:var(--coral)}
 
-  /* REST TIMER OVERLAY */
-  .rest-overlay {
-    display:none; position:fixed; bottom:90px; left:50%; transform:translateX(-50%);
-    background:var(--card); border:1px solid var(--border2);
-    border-radius:18px; padding:14px 20px;
-    min-width:220px; text-align:center;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
-    z-index:100;
-    animation: slideUp .25s ease;
-  }
-  .rest-overlay.visible { display:block; }
-  @keyframes slideUp { from { opacity:0; transform:translateX(-50%) translateY(10px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
-  .rest-label { font-size:11px; color:var(--text3); margin-bottom:4px; letter-spacing:.05em; text-transform:uppercase; }
-  .rest-count { font-size:36px; font-weight:500; font-family:'DM Mono',monospace; color:var(--text); margin-bottom:8px; }
-  .rest-count.urgent { color:var(--teal-mid); }
-  .rest-bar-wrap { height:3px; background:var(--bg3); border-radius:2px; margin-bottom:10px; }
-  .rest-bar { height:3px; background:var(--teal-mid); border-radius:2px; transition:width .1s linear; }
-  .rest-skip {
-    font-size:12px; color:var(--text2); cursor:pointer;
-    padding:5px 12px; border-radius:8px; border:1px solid var(--border2);
-    background:var(--bg2); display:inline-block;
-  }
+/* CHECKLIST */
+.chk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 12px 8px;overflow:hidden}
+.chk-title{padding:10px 14px 0;font-size:11px;font-weight:500;color:var(--ink2);letter-spacing:.03em;text-transform:uppercase}
+.chk-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .1s}
+.chk-row:last-child{border-bottom:none}
+.chk-row:active{background:var(--paper2)}
+.chk-box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.chk-box.on{background:var(--teal-mid);border-color:var(--teal-mid)}
+.chk-box svg{opacity:0;transition:opacity .2s}
+.chk-box.on svg{opacity:1}
+.chk-txt{font-size:13px;color:var(--ink);transition:color .2s}
+.chk-txt.done{color:var(--ink3);text-decoration:line-through}
 
-  /* BOTTOM NAV */
-  .bottom-nav {
-    position:fixed; bottom:0; left:50%; transform:translateX(-50%);
-    width:100%; max-width:420px;
-    background:var(--card); border-top:1px solid var(--border);
-    padding:10px 20px 28px;
-    display:flex; gap:8px;
-  }
-  .nav-btn {
-    flex:1; padding:11px; border-radius:var(--radius-sm);
-    font-size:13px; font-weight:500; cursor:pointer;
-    text-align:center; border:1px solid var(--border2);
-    background:var(--bg2); color:var(--text);
-    transition:all .15s;
-  }
-  .nav-btn:active { transform:scale(0.97); }
-  .nav-btn.primary {
-    background:var(--teal-mid); color:#fff; border-color:var(--teal-mid);
-  }
+/* FLOW CARD */
+.flow-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 12px 8px;overflow:hidden}
+.flow-round{padding:12px 14px;border-bottom:1px solid var(--line)}
+.flow-round:last-child{border-bottom:none}
+.flow-rlabel{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:7px}
+.flow-seq{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.fp{font-size:11px;font-weight:500;padding:3px 8px;border-radius:6px;background:var(--paper2);color:var(--ink2)}
+.fa{font-size:10px;color:var(--ink3)}
+.flow-note{font-size:11px;color:var(--ink3);font-style:italic;margin-top:6px;line-height:1.5}
 
-  /* HISTORY TAB */
-  .history-wrap { padding:14px 20px; display:none; }
-  .history-wrap.visible { display:block; }
-  .hist-title { font-size:16px; font-weight:500; margin-bottom:14px; }
-  .hist-empty { font-size:13px; color:var(--text3); text-align:center; padding:40px 0; }
-  .hist-entry {
-    background:var(--card); border:1px solid var(--border);
-    border-radius:var(--radius); padding:12px 14px; margin-bottom:8px;
-  }
-  .hist-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
-  .hist-date { font-size:13px; font-weight:500; }
-  .hist-session { font-size:11px; color:var(--text2); }
-  .hist-stars { display:flex; gap:3px; }
-  .hist-star { font-size:14px; color:var(--text3); }
-  .hist-star.lit { color:var(--streak); }
-  .hist-note { font-size:12px; color:var(--text2); margin-top:6px; font-style:italic; }
+/* POSE ROW */
+.pose-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:0 12px 8px;overflow:hidden}
+.pose-row{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);align-items:flex-start}
+.pose-row:last-child{border-bottom:none}
+.pose-num{width:24px;height:24px;border-radius:7px;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.pose-body{flex:1}
+.pose-name{font-size:13px;font-weight:500;margin-bottom:1px;line-height:1.3}
+.pose-sk{font-family:'Instrument Serif',serif;font-style:italic;font-size:12px;color:var(--ink3)}
+.pose-sets{font-size:11px;color:var(--ink2);margin-bottom:3px}
+.pose-cue{font-size:11px;color:var(--ink3);font-style:italic;line-height:1.5}
+.ptag{font-size:10px;font-weight:500;padding:1px 6px;border-radius:4px;margin-left:5px;vertical-align:middle}
+.pt-k{background:var(--teal-bg);color:var(--teal)}
+.pt-c{background:var(--coral-bg);color:var(--coral)}
+.pt-p{background:var(--purple-bg);color:var(--purple)}
+.pt-t{background:var(--amber-bg);color:var(--amber)}
 
-  /* STREAK DETAIL */
-  .streak-detail {
-    display:none; background:var(--card); border:1px solid var(--border);
-    border-radius:var(--radius); margin:0 20px 14px; padding:16px;
-    text-align:center;
-  }
-  .streak-detail.visible { display:block; }
-  .streak-big { font-size:48px; margin-bottom:4px; }
-  .streak-num { font-size:32px; font-weight:600; color:var(--amber); font-family:'DM Mono',monospace; }
-  .streak-sub { font-size:12px; color:var(--text2); margin-top:4px; }
+/* INFO BOX */
+.info-box{margin:0 12px 8px;padding:10px 14px;border-radius:var(--r-sm);font-size:12px;line-height:1.65}
 
-  /* NOTES */
-  .notes-wrap { padding:0 20px 14px; }
-  .notes-input {
-    width:100%; border-radius:var(--radius-sm);
-    border:1px solid var(--border2); background:var(--bg2);
-    color:var(--text); font-family:'DM Sans',sans-serif;
-    font-size:13px; padding:10px 12px; resize:none;
-    outline:none; line-height:1.5;
-  }
-  .notes-input:focus { border-color:var(--teal-mid); }
-  .notes-label { font-size:11px; color:var(--text3); margin-bottom:6px; letter-spacing:.04em; text-transform:uppercase; }
+/* REST OVERLAY */
+.rest-ol{display:none;position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:16px 22px;min-width:200px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.16);z-index:200;animation:slideUp .25s ease}
+.rest-ol.show{display:block}
+@keyframes slideUp{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.rest-lbl{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin-bottom:3px}
+.rest-n{font-family:'Instrument Serif',serif;font-size:48px;color:var(--ink);line-height:1;margin-bottom:6px;transition:color .3s}
+.rest-n.urg{color:var(--teal-mid)}
+.rest-track{height:2px;background:var(--paper3);border-radius:1px;margin-bottom:10px}
+.rest-fill{height:2px;background:var(--teal-mid);border-radius:1px;transition:width .1s linear}
+.rest-skip{font-size:12px;color:var(--ink2);cursor:pointer;padding:5px 14px;border-radius:8px;border:1px solid var(--line2);background:var(--paper2);display:inline-block}
 
-  /* PAGE VISIBILITY */
-  .session-page { display:none; }
-  .session-page.visible { display:block; }
+/* NOTES */
+.notes-wrap{padding:4px 12px 12px}
+.notes-lbl{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;padding:0 2px}
+.notes-in{width:100%;border-radius:var(--r-sm);border:1px solid var(--line2);background:var(--paper2);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:13px;padding:10px 12px;resize:none;outline:none;line-height:1.5}
+.notes-in:focus{border-color:var(--teal-mid)}
+
+/* BOTTOM NAV */
+.btm{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:100}
+.btn{flex:1;padding:12px;border-radius:var(--r-sm);font-size:13px;font-weight:500;cursor:pointer;text-align:center;border:1px solid var(--line2);background:var(--paper2);color:var(--ink);transition:all .15s;font-family:'DM Sans',sans-serif}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--teal-mid);color:#fff;border-color:var(--teal-mid)}
+
+/* HISTORY */
+.hist-wrap{padding:16px 12px}
+.hist-title{font-family:'Instrument Serif',serif;font-size:22px;margin-bottom:14px;padding:0 2px}
+.hist-empty{font-size:13px;color:var(--ink3);text-align:center;padding:40px 0;line-height:1.6}
+.hist-entry{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;margin-bottom:8px}
+.hist-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px}
+.hist-date{font-size:13px;font-weight:500}
+.hist-sess{font-size:11px;color:var(--ink2);margin-top:1px}
+.hist-tag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px}
+.hist-note{font-size:12px;color:var(--ink2);margin-top:7px;font-style:italic;font-family:'Instrument Serif',serif;line-height:1.5}
+
+/* PAGE */
+.page{display:none}
+.page.on{display:block}
+
+/* TAGS */
+.tag{font-size:10px;font-weight:500;padding:1px 6px;border-radius:4px;margin-left:5px;vertical-align:middle}
+.tag-k{background:var(--teal-bg);color:var(--teal)}
+.tag-b{background:var(--purple-bg);color:var(--purple)}
+.tag-c{background:var(--coral-bg);color:var(--coral)}
 </style>
 </head>
 <body>
 
-<div class="header">
-  <div class="header-top">
-    <div class="app-name">Workouts</div>
-    <div class="streak-pill" onclick="toggleStreakDetail()">
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-title"><em>Practice</em></div>
+    <div class="streak-btn" onclick="toggleStreak()">
       <span class="streak-flame">🔥</span>
-      <span id="streak-count">0</span> week streak
+      <span id="sc">0</span>w
     </div>
   </div>
   <div class="tabs">
-    <div class="tab" id="tab-a" onclick="switchTab('a')">Session A</div>
-    <div class="tab" id="tab-b" onclick="switchTab('b')">Session B</div>
-    <div class="tab" id="tab-hist" onclick="switchTab('hist')">History</div>
+    <div class="tab" id="tab-a" onclick="go('a')">Session A</div>
+    <div class="tab" id="tab-b" onclick="go('b')">Session B</div>
+    <div class="tab" id="tab-h" onclick="go('h')">History</div>
   </div>
 </div>
 
-<div id="streak-detail-box" class="streak-detail">
+<div id="streak-panel" class="streak-panel">
   <div class="streak-big">🔥</div>
-  <div class="streak-num" id="streak-big-num">0</div>
-  <div class="streak-sub" id="streak-sub-text">Complete both sessions this week to start your streak</div>
+  <div class="streak-n" id="sn">0</div>
+  <div class="streak-sub" id="ss">Complete a session this week to start your streak</div>
 </div>
 
-<!-- SESSION A -->
-<div id="page-a" class="session-page">
-
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="prog-a-label">Block 1 of 4</span>
-      <span id="prog-a-pct">0%</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="prog-a-fill" style="width:0%"></div></div>
+<!-- ══════════════ SESSION A ══════════════ -->
+<div id="page-a" class="page">
+  <div class="prog-wrap">
+    <div class="prog-meta"><span id="pla">0 of 0 exercises</span><span id="ppa">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="pfa" style="width:0%;background:var(--blue)"></div></div>
   </div>
 
-  <!-- WARM-UP -->
-  <div class="section">
-    <div class="section-label">Warm-up <span>· 8 min</span></div>
-    <div class="check-card">
-      <div class="check-card-title">Tick off as you go</div>
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Wrist circles + CARs · 2 min</div>
-      </div>
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Cat-cow + thoracic rotation · 2 min</div>
-      </div>
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Glute bridges · 2 × 15</div>
-      </div>
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Jumping jacks · 2 min</div>
-      </div>
-    </div>
+  <!-- WARM-UP A -->
+  <div class="sec-label">Warm-up <span>· 8 min</span></div>
+  <div class="chk-card">
+    <div class="chk-title">Tick off as you go</div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Wrist circles + CARs · 2 min</div></div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Thoracic rotations + cat-cow · 2 min</div></div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Glute bridges · 2 × 15 reps</div></div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Jumping jacks · 2 min</div></div>
   </div>
 
-  <!-- HANDSTAND -->
-  <div class="section">
-    <div class="section-label">Handstand conditioning <span>· 12 min</span></div>
+  <!-- HANDSTAND A -->
+  <div class="sec-label">Handstand conditioning <span>· 12 min</span></div>
 
-    <div class="ex-card" id="a-ex-1">
-      <div class="ex-top">
-        <div class="ex-img" onclick="replaceImage(this)" title="Tap to add image">
-          <div class="ex-img-label">Tap to<br>add image</div>
-          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-        </div>
-        <div class="ex-info">
-          <div class="ex-name">Hollow body hold <span class="pr-badge" id="pr-a1">PR</span></div>
-          <div class="ex-meta">4 sets · 20–30 sec</div>
-          <div class="ex-last" id="last-a1">Last: —</div>
-        </div>
-      </div>
-      <div class="ex-controls">
-        <div class="ctrl-group">
-          <div class="set-btn" onclick="adjSet('a1',-1)">−</div>
-          <div class="set-val" id="sets-a1">0</div>
-          <div class="set-btn" onclick="adjSet('a1',1)">+</div>
-          <div class="ctrl-label" style="margin-left:2px">sets</div>
-        </div>
-        <div class="ctrl-group">
-          <input class="rep-input" id="reps-a1" type="number" min="1" value="" placeholder="sec" onchange="checkPR('a1')">
-          <div class="ctrl-label">sec</div>
-        </div>
-        <div class="feel-group">
-          <div class="feel-btn" onclick="setFeel('a1',1,this)">1</div>
-          <div class="feel-btn" onclick="setFeel('a1',2,this)">2</div>
-          <div class="feel-btn" onclick="setFeel('a1',3,this)">3</div>
-        </div>
-        <div class="done-check" onclick="markDone('a-ex-1',this,'a1')" title="Mark done">
-          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+  <div class="card" id="a1">
+    <div class="card-top">
+      <div class="c-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+      <div class="c-info">
+        <div class="c-name">Hollow body hold <span class="pr" id="pr-a1">PR</span></div>
+        <div class="c-meta">4 sets · 20–30 sec · posterior tilt, ribs down, glutes squeezed</div>
+        <div class="c-last" id="la-a1">Last: —</div>
       </div>
     </div>
-
-    <div class="ex-card" id="a-ex-2">
-      <div class="ex-top">
-        <div class="ex-img" onclick="replaceImage(this)" title="Tap to add image">
-          <div class="ex-img-label">Tap to<br>add image</div>
-          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-        </div>
-        <div class="ex-info">
-          <div class="ex-name">Pike push-ups <span class="pr-badge" id="pr-a2">PR</span></div>
-          <div class="ex-meta">3 sets · 8–10 reps</div>
-          <div class="ex-last" id="last-a2">Last: —</div>
-        </div>
-      </div>
-      <div class="ex-controls">
-        <div class="ctrl-group">
-          <div class="set-btn" onclick="adjSet('a2',-1)">−</div>
-          <div class="set-val" id="sets-a2">0</div>
-          <div class="set-btn" onclick="adjSet('a2',1)">+</div>
-          <div class="ctrl-label" style="margin-left:2px">sets</div>
-        </div>
-        <div class="ctrl-group">
-          <input class="rep-input" id="reps-a2" type="number" min="1" value="" placeholder="reps" onchange="checkPR('a2')">
-          <div class="ctrl-label">reps</div>
-        </div>
-        <div class="feel-group">
-          <div class="feel-btn" onclick="setFeel('a2',1,this)">1</div>
-          <div class="feel-btn" onclick="setFeel('a2',2,this)">2</div>
-          <div class="feel-btn" onclick="setFeel('a2',3,this)">3</div>
-        </div>
-        <div class="done-check" onclick="markDone('a-ex-2',this,'a2')">
-          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
-    </div>
-
-    <div class="ex-card" id="a-ex-3">
-      <div class="ex-top">
-        <div class="ex-img" onclick="replaceImage(this)" title="Tap to add image">
-          <div class="ex-img-label">Tap to<br>add image</div>
-          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-        </div>
-        <div class="ex-info">
-          <div class="ex-name">Wall handstand hold <span class="pr-badge" id="pr-a3">PR</span></div>
-          <div class="ex-meta">3 sets · 20–30 sec (chest to wall)</div>
-          <div class="ex-last" id="last-a3">Last: —</div>
-        </div>
-      </div>
-      <div class="ex-controls">
-        <div class="ctrl-group">
-          <div class="set-btn" onclick="adjSet('a3',-1)">−</div>
-          <div class="set-val" id="sets-a3">0</div>
-          <div class="set-btn" onclick="adjSet('a3',1)">+</div>
-          <div class="ctrl-label" style="margin-left:2px">sets</div>
-        </div>
-        <div class="ctrl-group">
-          <input class="rep-input" id="reps-a3" type="number" min="1" value="" placeholder="sec" onchange="checkPR('a3')">
-          <div class="ctrl-label">sec</div>
-        </div>
-        <div class="feel-group">
-          <div class="feel-btn" onclick="setFeel('a3',1,this)">1</div>
-          <div class="feel-btn" onclick="setFeel('a3',2,this)">2</div>
-          <div class="feel-btn" onclick="setFeel('a3',3,this)">3</div>
-        </div>
-        <div class="done-check" onclick="markDone('a-ex-3',this,'a3')">
-          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
+    <div class="card-ctrl">
+      <div class="adj" onclick="adjS('a1',-1)">−</div><div class="val" id="sv-a1">0</div><div class="adj" onclick="adjS('a1',1)">+</div><div class="lbl">sets</div>
+      <input class="rep" id="rv-a1" type="number" placeholder="sec" onchange="chkPR('a1')">
+      <div class="lbl">sec</div>
+      <div class="feels"><div class="fb" onclick="feel('a1',1,this)">1</div><div class="fb" onclick="feel('a1',2,this)">2</div><div class="fb" onclick="feel('a1',3,this)">3</div></div>
+      <div class="ck" onclick="markDone('a1',this)"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
   </div>
 
-  <!-- ABS -->
-  <div class="section">
-    <div class="section-label">Abs — anti-extension <span>· 15 min</span></div>
-
-    <div class="ex-card" id="a-ex-4">
-      <div class="ex-top">
-        <div class="ex-img" onclick="replaceImage(this)">
-          <div class="ex-img-label">Tap to<br>add image</div>
-          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-        </div>
-        <div class="ex-info">
-          <div class="ex-name">Dead bug <span class="pr-badge" id="pr-a4">PR</span></div>
-          <div class="ex-meta">3 sets · 10 reps per side</div>
-          <div class="ex-last" id="last-a4">Last: —</div>
-        </div>
-      </div>
-      <div class="ex-controls">
-        <div class="ctrl-group">
-          <div class="set-btn" onclick="adjSet('a4',-1)">−</div>
-          <div class="set-val" id="sets-a4">0</div>
-          <div class="set-btn" onclick="adjSet('a4',1)">+</div>
-          <div class="ctrl-label" style="margin-left:2px">sets</div>
-        </div>
-        <div class="ctrl-group">
-          <input class="rep-input" id="reps-a4" type="number" min="1" value="" placeholder="reps" onchange="checkPR('a4')">
-          <div class="ctrl-label">reps</div>
-        </div>
-        <div class="feel-group">
-          <div class="feel-btn" onclick="setFeel('a4',1,this)">1</div>
-          <div class="feel-btn" onclick="setFeel('a4',2,this)">2</div>
-          <div class="feel-btn" onclick="setFeel('a4',3,this)">3</div>
-        </div>
-        <div class="done-check" onclick="markDone('a-ex-4',this,'a4')">
-          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+  <div class="card" id="a2">
+    <div class="card-top">
+      <div class="c-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+      <div class="c-info">
+        <div class="c-name">Pike push-ups <span class="pr" id="pr-a2">PR</span></div>
+        <div class="c-meta">3 sets · 8–10 reps · hips high, ears between arms</div>
+        <div class="c-last" id="la-a2">Last: —</div>
       </div>
     </div>
-
-    <div class="timer-card" id="a-timer-1">
-      <div class="timer-img" onclick="replaceImage(this)">
-        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
-        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-      </div>
-      <div class="timer-info">
-        <div class="timer-name">Plank hold</div>
-        <div class="timer-sub">3 sets · 25 sec · Posterior tilt</div>
-        <div class="timer-last" id="last-at1">Last: —</div>
-      </div>
-      <div class="timer-display" id="td-at1">0:25</div>
-      <div class="timer-btn" id="tb-at1" onclick="toggleTimer('at1',25)">
-        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
-      </div>
-    </div>
-
-    <div class="ex-card" id="a-ex-5">
-      <div class="ex-top">
-        <div class="ex-img" onclick="replaceImage(this)">
-          <div class="ex-img-label">Tap to<br>add image</div>
-          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-        </div>
-        <div class="ex-info">
-          <div class="ex-name">Leg raises <span class="pr-badge" id="pr-a5">PR</span></div>
-          <div class="ex-meta">3 sets · 10 reps</div>
-          <div class="ex-last" id="last-a5">Last: —</div>
-        </div>
-      </div>
-      <div class="ex-controls">
-        <div class="ctrl-group">
-          <div class="set-btn" onclick="adjSet('a5',-1)">−</div>
-          <div class="set-val" id="sets-a5">0</div>
-          <div class="set-btn" onclick="adjSet('a5',1)">+</div>
-          <div class="ctrl-label" style="margin-left:2px">sets</div>
-        </div>
-        <div class="ctrl-group">
-          <input class="rep-input" id="reps-a5" type="number" min="1" value="" placeholder="reps" onchange="checkPR('a5')">
-          <div class="ctrl-label">reps</div>
-        </div>
-        <div class="feel-group">
-          <div class="feel-btn" onclick="setFeel('a5',1,this)">1</div>
-          <div class="feel-btn" onclick="setFeel('a5',2,this)">2</div>
-          <div class="feel-btn" onclick="setFeel('a5',3,this)">3</div>
-        </div>
-        <div class="done-check" onclick="markDone('a-ex-5',this,'a5')">
-          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
+    <div class="card-ctrl">
+      <div class="adj" onclick="adjS('a2',-1)">−</div><div class="val" id="sv-a2">0</div><div class="adj" onclick="adjS('a2',1)">+</div><div class="lbl">sets</div>
+      <input class="rep" id="rv-a2" type="number" placeholder="reps" onchange="chkPR('a2')">
+      <div class="lbl">reps</div>
+      <div class="feels"><div class="fb" onclick="feel('a2',1,this)">1</div><div class="fb" onclick="feel('a2',2,this)">2</div><div class="fb" onclick="feel('a2',3,this)">3</div></div>
+      <div class="ck" onclick="markDone('a2',this)"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
   </div>
 
-  <!-- QUADS -->
-  <div class="section">
-    <div class="section-label">Quad strength <span>· 18 min</span></div>
-
-    <div class="ex-card" id="a-ex-6">
-      <div class="ex-top">
-        <div class="ex-img" onclick="replaceImage(this)">
-          <div class="ex-img-label">Tap to<br>add image</div>
-          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-        </div>
-        <div class="ex-info">
-          <div class="ex-name">Bulgarian split squat <span class="pr-badge" id="pr-a6">PR</span></div>
-          <div class="ex-meta">3 sets · 8 reps per leg</div>
-          <div class="ex-last" id="last-a6">Last: —</div>
-        </div>
-      </div>
-      <div class="ex-controls">
-        <div class="ctrl-group">
-          <div class="set-btn" onclick="adjSet('a6',-1)">−</div>
-          <div class="set-val" id="sets-a6">0</div>
-          <div class="set-btn" onclick="adjSet('a6',1)">+</div>
-          <div class="ctrl-label" style="margin-left:2px">sets</div>
-        </div>
-        <div class="ctrl-group">
-          <input class="rep-input" id="reps-a6" type="number" min="1" value="" placeholder="reps" onchange="checkPR('a6')">
-          <div class="ctrl-label">reps</div>
-        </div>
-        <div class="feel-group">
-          <div class="feel-btn" onclick="setFeel('a6',1,this)">1</div>
-          <div class="feel-btn" onclick="setFeel('a6',2,this)">2</div>
-          <div class="feel-btn" onclick="setFeel('a6',3,this)">3</div>
-        </div>
-        <div class="done-check" onclick="markDone('a-ex-6',this,'a6')">
-          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+  <div class="card" id="a3">
+    <div class="card-top">
+      <div class="c-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+      <div class="c-info">
+        <div class="c-name">Chest-to-wall hold <span class="tag tag-k">key</span><span class="pr" id="pr-a3">PR</span></div>
+        <div class="c-meta">3 sets · 25–30 sec · squeeze glutes, push floor away</div>
+        <div class="c-last" id="la-a3">Last: —</div>
       </div>
     </div>
-
-    <div class="ex-card" id="a-ex-7">
-      <div class="ex-top">
-        <div class="ex-img" onclick="replaceImage(this)">
-          <div class="ex-img-label">Tap to<br>add image</div>
-          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-        </div>
-        <div class="ex-info">
-          <div class="ex-name">Slow eccentric squat <span class="pr-badge" id="pr-a7">PR</span></div>
-          <div class="ex-meta">3 sets · 10 reps · 4 sec descent</div>
-          <div class="ex-last" id="last-a7">Last: —</div>
-        </div>
-      </div>
-      <div class="ex-controls">
-        <div class="ctrl-group">
-          <div class="set-btn" onclick="adjSet('a7',-1)">−</div>
-          <div class="set-val" id="sets-a7">0</div>
-          <div class="set-btn" onclick="adjSet('a7',1)">+</div>
-          <div class="ctrl-label" style="margin-left:2px">sets</div>
-        </div>
-        <div class="ctrl-group">
-          <input class="rep-input" id="reps-a7" type="number" min="1" value="" placeholder="reps" onchange="checkPR('a7')">
-          <div class="ctrl-label">reps</div>
-        </div>
-        <div class="feel-group">
-          <div class="feel-btn" onclick="setFeel('a7',1,this)">1</div>
-          <div class="feel-btn" onclick="setFeel('a7',2,this)">2</div>
-          <div class="feel-btn" onclick="setFeel('a7',3,this)">3</div>
-        </div>
-        <div class="done-check" onclick="markDone('a-ex-7',this,'a7')">
-          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </div>
-    </div>
-
-    <div class="timer-card" id="a-timer-2">
-      <div class="timer-img" onclick="replaceImage(this)">
-        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
-        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-      </div>
-      <div class="timer-info">
-        <div class="timer-name">Wall sit</div>
-        <div class="timer-sub">3 sets · 40 sec · Hips at 90°</div>
-        <div class="timer-last" id="last-at2">Last: —</div>
-      </div>
-      <div class="timer-display" id="td-at2">0:40</div>
-      <div class="timer-btn" id="tb-at2" onclick="toggleTimer('at2',40)">
-        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
-      </div>
+    <div class="card-ctrl">
+      <div class="adj" onclick="adjS('a3',-1)">−</div><div class="val" id="sv-a3">0</div><div class="adj" onclick="adjS('a3',1)">+</div><div class="lbl">sets</div>
+      <input class="rep" id="rv-a3" type="number" placeholder="sec" onchange="chkPR('a3')">
+      <div class="lbl">sec</div>
+      <div class="feels"><div class="fb" onclick="feel('a3',1,this)">1</div><div class="fb" onclick="feel('a3',2,this)">2</div><div class="fb" onclick="feel('a3',3,this)">3</div></div>
+      <div class="ck" onclick="markDone('a3',this)"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
   </div>
 
-  <!-- COOL DOWN -->
-  <div class="section">
-    <div class="section-label">Cool-down <span>· 7 min</span></div>
-    <div class="check-card">
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Child's pose + lat stretch · 90 sec</div>
+  <!-- CORE A -->
+  <div class="sec-label">Core — anti-extension <span>· 12 min</span></div>
+
+  <div class="card" id="a4">
+    <div class="card-top">
+      <div class="c-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+      <div class="c-info">
+        <div class="c-name">Dead bug <span class="tag tag-k">key</span><span class="pr" id="pr-a4">PR</span></div>
+        <div class="c-meta">3 sets · 10 reps per side · back stays flat — always</div>
+        <div class="c-last" id="la-a4">Last: —</div>
       </div>
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Supine twist · 60 sec per side</div>
-      </div>
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Quad stretch · 60 sec per leg</div>
-      </div>
+    </div>
+    <div class="card-ctrl">
+      <div class="adj" onclick="adjS('a4',-1)">−</div><div class="val" id="sv-a4">0</div><div class="adj" onclick="adjS('a4',1)">+</div><div class="lbl">sets</div>
+      <input class="rep" id="rv-a4" type="number" placeholder="reps" onchange="chkPR('a4')">
+      <div class="lbl">reps</div>
+      <div class="feels"><div class="fb" onclick="feel('a4',1,this)">1</div><div class="fb" onclick="feel('a4',2,this)">2</div><div class="fb" onclick="feel('a4',3,this)">3</div></div>
+      <div class="ck" onclick="markDone('a4',this)"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
   </div>
 
-  <div class="notes-wrap" style="margin-top:14px">
-    <div class="notes-label">Session notes</div>
-    <textarea class="notes-input" id="notes-a" rows="2" placeholder="How did it feel overall?"></textarea>
+  <div class="card" id="a5">
+    <div class="card-top">
+      <div class="c-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+      <div class="c-info">
+        <div class="c-name">Ab wheel rollout <span class="tag tag-c">lower back</span><span class="pr" id="pr-a5">PR</span></div>
+        <div class="c-meta">3 sets · 6–8 reps · only as far as back stays flat</div>
+        <div class="c-last" id="la-a5">Last: —</div>
+      </div>
+    </div>
+    <div class="card-ctrl">
+      <div class="adj" onclick="adjS('a5',-1)">−</div><div class="val" id="sv-a5">0</div><div class="adj" onclick="adjS('a5',1)">+</div><div class="lbl">sets</div>
+      <input class="rep" id="rv-a5" type="number" placeholder="reps" onchange="chkPR('a5')">
+      <div class="lbl">reps</div>
+      <div class="feels"><div class="fb" onclick="feel('a5',1,this)">1</div><div class="fb" onclick="feel('a5',2,this)">2</div><div class="fb" onclick="feel('a5',3,this)">3</div></div>
+      <div class="ck" onclick="markDone('a5',this)"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
   </div>
 
+  <div class="card" id="a6">
+    <div class="card-top">
+      <div class="c-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+      <div class="c-info">
+        <div class="c-name">Leg raises <span class="pr" id="pr-a6">PR</span></div>
+        <div class="c-meta">3 sets · 10 reps · 3 sec down, lower only as far as back stays flat</div>
+        <div class="c-last" id="la-a6">Last: —</div>
+      </div>
+    </div>
+    <div class="card-ctrl">
+      <div class="adj" onclick="adjS('a6',-1)">−</div><div class="val" id="sv-a6">0</div><div class="adj" onclick="adjS('a6',1)">+</div><div class="lbl">sets</div>
+      <input class="rep" id="rv-a6" type="number" placeholder="reps" onchange="chkPR('a6')">
+      <div class="lbl">reps</div>
+      <div class="feels"><div class="fb" onclick="feel('a6',1,this)">1</div><div class="fb" onclick="feel('a6',2,this)">2</div><div class="fb" onclick="feel('a6',3,this)">3</div></div>
+      <div class="ck" onclick="markDone('a6',this)"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <div class="card" id="a7">
+    <div class="card-top">
+      <div class="c-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+      <div class="c-info">
+        <div class="c-name">Band pull-apart <span class="tag tag-b">band</span><span class="pr" id="pr-a7">PR</span></div>
+        <div class="c-meta">2 sets · 15 reps · arms straight, slow return</div>
+        <div class="c-last" id="la-a7">Last: —</div>
+      </div>
+    </div>
+    <div class="card-ctrl">
+      <div class="adj" onclick="adjS('a7',-1)">−</div><div class="val" id="sv-a7">0</div><div class="adj" onclick="adjS('a7',1)">+</div><div class="lbl">sets</div>
+      <input class="rep" id="rv-a7" type="number" placeholder="reps" onchange="chkPR('a7')">
+      <div class="lbl">reps</div>
+      <div class="feels"><div class="fb" onclick="feel('a7',1,this)">1</div><div class="fb" onclick="feel('a7',2,this)">2</div><div class="fb" onclick="feel('a7',3,this)">3</div></div>
+      <div class="ck" onclick="markDone('a7',this)"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <!-- QUADS A -->
+  <div class="sec-label">Quad strength <span>· 18 min</span></div>
+
+  <div class="card" id="a8">
+    <div class="card-top">
+      <div class="c-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+      <div class="c-info">
+        <div class="c-name">Bulgarian split squat <span class="tag tag-k">main lift</span><span class="pr" id="pr-a8">PR</span></div>
+        <div class="c-meta">4 sets · 8 reps per leg · 4 sec descent, 1 sec pause · 75 sec rest</div>
+        <div class="c-last" id="la-a8">Last: —</div>
+      </div>
+    </div>
+    <div class="card-ctrl">
+      <div class="adj" onclick="adjS('a8',-1)">−</div><div class="val" id="sv-a8">0</div><div class="adj" onclick="adjS('a8',1)">+</div><div class="lbl">sets</div>
+      <input class="rep" id="rv-a8" type="number" placeholder="reps" onchange="chkPR('a8')">
+      <div class="lbl">reps</div>
+      <div class="feels"><div class="fb" onclick="feel('a8',1,this)">1</div><div class="fb" onclick="feel('a8',2,this)">2</div><div class="fb" onclick="feel('a8',3,this)">3</div></div>
+      <div class="ck" onclick="markDone('a8',this)"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <div class="card" id="a9">
+    <div class="card-top">
+      <div class="c-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+      <div class="c-info">
+        <div class="c-name">Slow eccentric squat <span class="pr" id="pr-a9">PR</span></div>
+        <div class="c-meta">3 sets · 12 reps · 4 sec down, 1 sec pause</div>
+        <div class="c-last" id="la-a9">Last: —</div>
+      </div>
+    </div>
+    <div class="card-ctrl">
+      <div class="adj" onclick="adjS('a9',-1)">−</div><div class="val" id="sv-a9">0</div><div class="adj" onclick="adjS('a9',1)">+</div><div class="lbl">sets</div>
+      <input class="rep" id="rv-a9" type="number" placeholder="reps" onchange="chkPR('a9')">
+      <div class="lbl">reps</div>
+      <div class="feels"><div class="fb" onclick="feel('a9',1,this)">1</div><div class="fb" onclick="feel('a9',2,this)">2</div><div class="fb" onclick="feel('a9',3,this)">3</div></div>
+      <div class="ck" onclick="markDone('a9',this)"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <div class="timer-card">
+    <div class="t-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+    <div class="t-info">
+      <div class="t-name">Wall sit</div>
+      <div class="t-sub">3 sets · 40 sec · hips + knees at 90°</div>
+      <div class="t-last" id="la-at1">Last: —</div>
+    </div>
+    <div class="t-disp" id="td-at1">0:40</div>
+    <div class="t-btn" id="tb-at1" onclick="tTimer('at1',40)">
+      <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+    </div>
+  </div>
+
+  <div class="card" id="a10">
+    <div class="card-top">
+      <div class="c-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+      <div class="c-info">
+        <div class="c-name">Band lateral walk <span class="tag tag-b">band</span><span class="pr" id="pr-a10">PR</span></div>
+        <div class="c-meta">2 sets · 15 steps per side · band above knees</div>
+        <div class="c-last" id="la-a10">Last: —</div>
+      </div>
+    </div>
+    <div class="card-ctrl">
+      <div class="adj" onclick="adjS('a10',-1)">−</div><div class="val" id="sv-a10">0</div><div class="adj" onclick="adjS('a10',1)">+</div><div class="lbl">sets</div>
+      <input class="rep" id="rv-a10" type="number" placeholder="steps" onchange="chkPR('a10')">
+      <div class="lbl">steps</div>
+      <div class="feels"><div class="fb" onclick="feel('a10',1,this)">1</div><div class="fb" onclick="feel('a10',2,this)">2</div><div class="fb" onclick="feel('a10',3,this)">3</div></div>
+      <div class="ck" onclick="markDone('a10',this)"><svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <!-- COOL DOWN A -->
+  <div class="sec-label">Cool-down <span>· 10 min</span></div>
+  <div class="chk-card">
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Child's pose + lat stretch · 90 sec</div></div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Supine hamstring stretch · 60 sec per leg</div></div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Standing quad stretch · 60 sec per leg</div></div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Supine twist · 60 sec per side</div></div>
+  </div>
+
+  <div class="notes-wrap">
+    <div class="notes-lbl">Session notes</div>
+    <textarea class="notes-in" id="notes-a" rows="2" placeholder="How did it feel overall?"></textarea>
+  </div>
 </div>
 
-<!-- SESSION B -->
-<div id="page-b" class="session-page">
-
-  <div class="progress-wrap">
-    <div class="progress-meta">
-      <span id="prog-b-label">Block 1 of 4</span>
-      <span id="prog-b-pct">0%</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="prog-b-fill" style="width:0%"></div></div>
+<!-- ══════════════ SESSION B ══════════════ -->
+<div id="page-b" class="page">
+  <div class="prog-wrap">
+    <div class="prog-meta"><span id="plb">0 of 0 exercises</span><span id="ppb">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="pfb" style="width:0%;background:var(--teal-mid)"></div></div>
   </div>
 
-  <!-- WARM-UP B -->
-  <div class="section">
-    <div class="section-label">Warm-up <span>· 7 min</span></div>
-    <div class="check-card">
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Wrist prep + shoulder CARs · 2 min</div>
+  <!-- VINYASA FLOW -->
+  <div class="sec-label">Vinyasa flow — heat + hip opening <span>· 18 min</span></div>
+  <div class="info-box" style="background:var(--teal-bg);color:var(--teal)">Three rounds building in intensity. Start slow — by round 3 you should feel genuinely warm with open hips. Move directly into PNF without a break.</div>
+
+  <div class="flow-card">
+    <div class="flow-round">
+      <div class="flow-rlabel">Round 1 · 2× · slow breath, establish the body</div>
+      <div class="flow-seq">
+        <span class="fp">Tadasana</span><span class="fa">→</span>
+        <span class="fp">Urdhva Hastasana</span><span class="fa">→</span>
+        <span class="fp">Uttanasana</span><span class="fa">→</span>
+        <span class="fp">Ardha Uttanasana</span><span class="fa">→</span>
+        <span class="fp">Plank</span><span class="fa">→</span>
+        <span class="fp">Chaturanga</span><span class="fa">→</span>
+        <span class="fp">Bhujangasana</span><span class="fa">→</span>
+        <span class="fp">Adho Mukha Svanasana</span>
       </div>
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Hip circles + leg swings · 2 min</div>
+      <div class="flow-note">5 breaths in down dog each round. Pedal the heels, find length in the spine.</div>
+    </div>
+    <div class="flow-round">
+      <div class="flow-rlabel">Round 2 · 2× per side · introduce the hips</div>
+      <div class="flow-seq">
+        <span class="fp">Sun A base</span><span class="fa">→</span>
+        <span class="fp">Low lunge</span><span class="fa">→</span>
+        <span class="fp">Anjaneyasana</span><span class="fa">→</span>
+        <span class="fp">Virabhadrasana I</span><span class="fa">→</span>
+        <span class="fp">Virabhadrasana II</span><span class="fa">→</span>
+        <span class="fp">Reverse Warrior</span><span class="fa">→</span>
+        <span class="fp">Down dog</span>
       </div>
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">World's greatest stretch · 3 min</div>
+      <div class="flow-note">Hold Warrior I + II for 3 breaths each — feel the hip flexor of the back leg opening in Warrior I.</div>
+    </div>
+    <div class="flow-round">
+      <div class="flow-rlabel">Round 3 · 1× per side · deep hip opening, flow to floor</div>
+      <div class="flow-seq">
+        <span class="fp">Down dog</span><span class="fa">→</span>
+        <span class="fp">Lizard (Utthan Pristhasana)</span><span class="fa">→</span>
+        <span class="fp">Lizard twist</span><span class="fa">→</span>
+        <span class="fp">Ardha Hanumanasana</span><span class="fa">→</span>
+        <span class="fp">Down dog</span><span class="fa">→</span>
+        <span class="fp">repeat L</span><span class="fa">→</span>
+        <span class="fp">Malasana</span><span class="fa">→</span>
+        <span class="fp">Baddha Konasana</span>
       </div>
+      <div class="flow-note">Hold Lizard 5 breaths, Ardha Hanumanasana 5 breaths per side. 10 breaths in Malasana — transition to floor work from here.</div>
     </div>
   </div>
 
-  <!-- HANDSTAND SKILL -->
-  <div class="section">
-    <div class="section-label">Handstand skill <span>· 15 min</span></div>
+  <div class="chk-card">
+    <div class="chk-title">Flow checklist</div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Round 1 complete · 2×</div></div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Round 2 complete · 2× per side</div></div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Round 3 complete · 1× per side</div></div>
+  </div>
 
-    <div class="ex-card" id="b-ex-1">
-      <div class="ex-top">
-        <div class="ex-img" onclick="replaceImage(this)">
-          <div class="ex-img-label">Tap to<br>add image</div>
-          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-        </div>
-        <div class="ex-info">
-          <div class="ex-name">Shoulder overhead stretch <span class="pr-badge" id="pr-b1">PR</span></div>
-          <div class="ex-meta">2 × 60 sec</div>
-          <div class="ex-last" id="last-b1">Last: —</div>
-        </div>
-      </div>
-      <div class="ex-controls">
-        <div class="ctrl-group">
-          <div class="set-btn" onclick="adjSet('b1',-1)">−</div>
-          <div class="set-val" id="sets-b1">0</div>
-          <div class="set-btn" onclick="adjSet('b1',1)">+</div>
-          <div class="ctrl-label" style="margin-left:2px">sets</div>
-        </div>
-        <div class="feel-group">
-          <div class="feel-btn" onclick="setFeel('b1',1,this)">1</div>
-          <div class="feel-btn" onclick="setFeel('b1',2,this)">2</div>
-          <div class="feel-btn" onclick="setFeel('b1',3,this)">3</div>
-        </div>
-        <div class="done-check" onclick="markDone('b-ex-1',this,'b1')">
-          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+  <!-- SPLITS PNF -->
+  <div class="sec-label">Front splits — PNF <span>· 20 min</span></div>
+  <div class="info-box" style="background:var(--teal-bg);color:var(--teal)">PNF pattern: ease in → hold 20 sec → contract at 50% effort for 6 sec → relax deeper for 30 sec. Repeat 3 rounds per side. Apply to every stretch below.</div>
+
+  <div class="pose-card">
+    <div class="pose-row">
+      <div class="pose-num" style="background:var(--teal-bg);color:var(--teal)">1</div>
+      <div class="pose-body">
+        <div class="pose-name">Hip flexor PNF — low lunge <span class="ptag pt-k">key</span></div>
+        <div class="pose-sk">Anjaneyasana variation</div>
+        <div class="pose-sets">3 rounds × per side · ~5 min total</div>
+        <div class="pose-cue">Back knee on mat, sink hips forward. Contract: push back knee into mat as if trying to stand. Deepen: squeeze rear glute — this isolates the hip flexor. Hips square throughout.</div>
       </div>
     </div>
-
-    <div class="ex-card" id="b-ex-2">
-      <div class="ex-top">
-        <div class="ex-img" onclick="replaceImage(this)">
-          <div class="ex-img-label">Tap to<br>add image</div>
-          <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-        </div>
-        <div class="ex-info">
-          <div class="ex-name">Kick-up attempts <span class="pr-badge" id="pr-b2">PR</span></div>
-          <div class="ex-meta">15–20 attempts · reset between each</div>
-          <div class="ex-last" id="last-b2">Last: —</div>
-        </div>
-      </div>
-      <div class="ex-controls">
-        <div class="ctrl-group">
-          <div class="set-btn" onclick="adjSet('b2',-1)">−</div>
-          <div class="set-val" id="sets-b2">0</div>
-          <div class="set-btn" onclick="adjSet('b2',1)">+</div>
-          <div class="ctrl-label" style="margin-left:2px">attempts</div>
-        </div>
-        <div class="feel-group">
-          <div class="feel-btn" onclick="setFeel('b2',1,this)">1</div>
-          <div class="feel-btn" onclick="setFeel('b2',2,this)">2</div>
-          <div class="feel-btn" onclick="setFeel('b2',3,this)">3</div>
-        </div>
-        <div class="done-check" onclick="markDone('b-ex-2',this,'b2')">
-          <svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+    <div class="pose-row">
+      <div class="pose-num" style="background:var(--teal-bg);color:var(--teal)">2</div>
+      <div class="pose-body">
+        <div class="pose-name">Hamstring PNF — seated <span class="ptag pt-k">key</span></div>
+        <div class="pose-sk">Paschimottanasana variation</div>
+        <div class="pose-sets">3 rounds × per side · ~5 min total</div>
+        <div class="pose-cue">Sit tall, one leg extended. Hinge from the hips — chest toward shin. Contract: push heel into floor 6 sec. Spine stays long — no rounding the upper back.</div>
       </div>
     </div>
-
-    <div class="timer-card">
-      <div class="timer-img" onclick="replaceImage(this)">
-        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
-        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+    <div class="pose-row">
+      <div class="pose-num" style="background:var(--teal-bg);color:var(--teal)">3</div>
+      <div class="pose-body">
+        <div class="pose-name">Half splits PNF <span class="ptag pt-k">key</span></div>
+        <div class="pose-sk">Ardha Hanumanasana</div>
+        <div class="pose-sets">3 rounds × per side · ~5 min total</div>
+        <div class="pose-cue">From low lunge, straighten front leg and hinge torso forward. Contract: drag front heel toward you against the floor. Loads both hip flexor and hamstring in the split shape.</div>
       </div>
-      <div class="timer-info">
-        <div class="timer-name">Chest-to-wall hold</div>
-        <div class="timer-sub">3 sets · 25 sec · Squeeze glutes</div>
-        <div class="timer-last" id="last-bt1">Last: —</div>
-      </div>
-      <div class="timer-display" id="td-bt1">0:25</div>
-      <div class="timer-btn" id="tb-bt1" onclick="toggleTimer('bt1',25)">
-        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+    </div>
+    <div class="pose-row">
+      <div class="pose-num" style="background:var(--teal-bg);color:var(--teal)">4</div>
+      <div class="pose-body">
+        <div class="pose-name">Active split lowering <span class="ptag pt-c">hips square</span></div>
+        <div class="pose-sk">Hanumanasana approach</div>
+        <div class="pose-sets">3 × 30 sec at end range per side</div>
+        <div class="pose-cue">Slide front foot forward slowly. Rear hip stays square — don't roll it out to get lower. Use blocks if needed. Photograph your depth to track progress.</div>
       </div>
     </div>
   </div>
 
-  <!-- SPLITS -->
-  <div class="section">
-    <div class="section-label">Splits + hip flexibility <span>· 25 min</span></div>
+  <!-- BACK BEND -->
+  <div class="sec-label">Back bend progressions <span>· 14 min</span></div>
+  <div class="info-box" style="background:var(--coral-bg);color:var(--coral)">Always after splits work — never before. Tissue is warm and hip flexors are open from PNF. Work through in order, don't skip ahead.</div>
 
-    <div class="timer-card">
-      <div class="timer-img" onclick="replaceImage(this)">
-        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
-        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-      </div>
-      <div class="timer-info">
-        <div class="timer-name">Low lunge PNF</div>
-        <div class="timer-sub">3 rounds per side · 20s hold + 6s contract + 30s deepen</div>
-        <div class="timer-last" id="last-bt2">Last: —</div>
-      </div>
-      <div class="timer-display" id="td-bt2">0:20</div>
-      <div class="timer-btn" id="tb-bt2" onclick="toggleTimer('bt2',20)">
-        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+  <div class="pose-card">
+    <div class="pose-row">
+      <div class="pose-num" style="background:var(--coral-bg);color:var(--coral)">1</div>
+      <div class="pose-body">
+        <div class="pose-name">Thoracic extension over chair</div>
+        <div class="pose-sets">5 × 10 sec — work up and down the spine</div>
+        <div class="pose-cue">Chair back as fulcrum, hands behind head. Open thoracic segments specifically — resist hinging from the lower back. Move the fulcrum to find stiff levels.</div>
       </div>
     </div>
-
-    <div class="timer-card">
-      <div class="timer-img" onclick="replaceImage(this)">
-        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
-        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
-      </div>
-      <div class="timer-info">
-        <div class="timer-name">Seated hamstring PNF</div>
-        <div class="timer-sub">3 rounds per side</div>
-        <div class="timer-last" id="last-bt3">Last: —</div>
-      </div>
-      <div class="timer-display" id="td-bt3">0:20</div>
-      <div class="timer-btn" id="tb-bt3" onclick="toggleTimer('bt3',20)">
-        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+    <div class="pose-row">
+      <div class="pose-num" style="background:var(--coral-bg);color:var(--coral)">2</div>
+      <div class="pose-body">
+        <div class="pose-name">Sphinx → Cobra</div>
+        <div class="pose-sk">Salamba Bhujangasana → Bhujangasana</div>
+        <div class="pose-sets">Sphinx 60 sec passive → Cobra 3 × 20 sec active</div>
+        <div class="pose-cue">Sphinx: completely passive, let gravity open the front of the spine. Cobra: hands under shoulders, press chest up, engage the back actively. Transitions spine from forward folds into extension gradually.</div>
       </div>
     </div>
-
-    <div class="timer-card">
-      <div class="timer-img" onclick="replaceImage(this)">
-        <div class="ex-img-label" style="font-size:9px;color:var(--text3);padding:4px;text-align:center">Tap to<br>add image</div>
-        <input type="file" accept="image/*" style="display:none" onchange="loadImage(event,this.parentElement)">
+    <div class="pose-row">
+      <div class="pose-num" style="background:var(--coral-bg);color:var(--coral)">3</div>
+      <div class="pose-body">
+        <div class="pose-name">Supported bridge <span class="ptag pt-k">start here</span></div>
+        <div class="pose-sk">Setu Bandha Sarvangasana supported</div>
+        <div class="pose-sets">3 × 45–60 sec · 30 sec rest</div>
+        <div class="pose-cue">Push into bridge, place block under sacrum on medium height, lower your weight onto it. Completely relax. Move to active bridge when this feels fully comfortable across 3–4 sessions.</div>
       </div>
-      <div class="timer-info">
-        <div class="timer-name">Active split lowering</div>
-        <div class="timer-sub">3 × 30 sec per side</div>
-        <div class="timer-last" id="last-bt4">Last: —</div>
+    </div>
+    <div class="pose-row">
+      <div class="pose-num" style="background:var(--amber-bg);color:var(--amber)">→</div>
+      <div class="pose-body">
+        <div class="pose-name">Active bridge <span class="ptag pt-t">progress to this</span></div>
+        <div class="pose-sk">Setu Bandha Sarvangasana</div>
+        <div class="pose-sets">3 × 25–30 sec · 45 sec rest — when supported feels easy</div>
+        <div class="pose-cue">Push through heels and shoulders, squeeze glutes firmly. Glute squeeze creates posterior pelvic tilt and protects the lower back. Distribute the curve through the whole spine.</div>
       </div>
-      <div class="timer-display" id="td-bt4">0:30</div>
-      <div class="timer-btn" id="tb-bt4" onclick="toggleTimer('bt4',30)">
-        <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+    </div>
+    <div class="pose-row">
+      <div class="pose-num" style="background:var(--purple-bg);color:var(--purple)">→</div>
+      <div class="pose-body">
+        <div class="pose-name">Wheel prep — head to mat <span class="ptag pt-p">when bridge is solid</span></div>
+        <div class="pose-sk">Urdhva Dhanurasana prep</div>
+        <div class="pose-sets">3 × 10 sec check · 60 sec rest</div>
+        <div class="pose-cue">From bridge, place hands beside ears, fingertips toward shoulders. Press crown of head to mat and hold — this is a shoulder flexibility check. Only push to full wheel when this is comfortable.</div>
       </div>
     </div>
   </div>
 
-  <!-- MOBILITY -->
-  <div class="section">
-    <div class="section-label">Mobility + lower back <span>· 13 min</span></div>
-    <div class="check-card">
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">90/90 hip stretch · 90 sec per side</div>
-      </div>
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Pigeon pose · 90 sec per side</div>
-      </div>
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Supine lower back rock · 2 min</div>
-      </div>
-      <div class="check-row" onclick="toggleCheck(this)">
-        <div class="check-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="check-text">Passive hold in deepest stretch · 3 min</div>
-      </div>
+  <!-- TIMERS B -->
+  <div class="sec-label">Hold timers</div>
+  <div class="timer-card">
+    <div class="t-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+    <div class="t-info">
+      <div class="t-name">Supported bridge hold</div>
+      <div class="t-sub">3 sets · 45–60 sec</div>
+      <div class="t-last" id="la-bt1">Last: —</div>
+    </div>
+    <div class="t-disp" id="td-bt1">0:50</div>
+    <div class="t-btn" id="tb-bt1" onclick="tTimer('bt1',50)">
+      <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
     </div>
   </div>
 
-  <div class="notes-wrap" style="margin-top:14px">
-    <div class="notes-label">Session notes</div>
-    <textarea class="notes-input" id="notes-b" rows="2" placeholder="How did it feel overall?"></textarea>
+  <div class="timer-card">
+    <div class="t-img" onclick="pickImg(this)">Tap to<br>add image<input type="file" accept="image/*" style="display:none" onchange="loadImg(event,this.parentElement)"></div>
+    <div class="t-info">
+      <div class="t-name">Passive split hold</div>
+      <div class="t-sub">2–3 min · end of session · deepest comfortable position</div>
+      <div class="t-last" id="la-bt2">Last: —</div>
+    </div>
+    <div class="t-disp" id="td-bt2">2:00</div>
+    <div class="t-btn" id="tb-bt2" onclick="tTimer('bt2',120)">
+      <svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>
+    </div>
   </div>
 
+  <!-- SAVASANA -->
+  <div class="sec-label">Cool-down + savasana <span>· 8 min</span></div>
+  <div class="chk-card">
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Apanasana — knees to chest rock · 2 min</div></div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Supta Matsyendrasana — supine twist · 60 sec per side</div></div>
+    <div class="chk-row" onclick="tick(this)"><div class="chk-box"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="2,5 4,7 8,3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="chk-txt">Savasana · 2 min minimum</div></div>
+  </div>
+
+  <div class="notes-wrap">
+    <div class="notes-lbl">Session notes</div>
+    <textarea class="notes-in" id="notes-b" rows="2" placeholder="How did it feel overall?"></textarea>
+  </div>
 </div>
 
-<!-- HISTORY -->
-<div id="page-hist" class="session-page">
-  <div class="history-wrap visible" id="hist-content">
-    <div class="hist-title">Session history</div>
-    <div id="hist-list"><div class="hist-empty">No sessions logged yet.<br>Complete a session to see your history.</div></div>
+<!-- ══════════════ HISTORY ══════════════ -->
+<div id="page-h" class="page">
+  <div class="hist-wrap">
+    <div class="hist-title">History</div>
+    <div id="hist-list"></div>
   </div>
 </div>
 
 <!-- REST OVERLAY -->
-<div class="rest-overlay" id="rest-overlay">
-  <div class="rest-label">Rest</div>
-  <div class="rest-count" id="rest-count">60</div>
-  <div class="rest-bar-wrap"><div class="rest-bar" id="rest-bar" style="width:100%"></div></div>
-  <div class="rest-skip" onclick="skipRest()">Skip</div>
+<div class="rest-ol" id="rest-ol">
+  <div class="rest-lbl">Rest</div>
+  <div class="rest-n" id="rest-n">60</div>
+  <div class="rest-track"><div class="rest-fill" id="rest-fill" style="width:100%"></div></div>
+  <div class="rest-skip" onclick="skipRest()">Skip ↓</div>
 </div>
 
-<!-- BOTTOM NAV -->
-<div class="bottom-nav" id="bottom-nav">
-  <div class="nav-btn" id="btn-reset" onclick="resetSession()">Reset</div>
-  <div class="nav-btn primary" id="btn-complete" onclick="completeSession()">Complete session</div>
+<!-- BOTTOM -->
+<div class="btm" id="btm">
+  <div class="btn" onclick="resetSess()">Reset</div>
+  <div class="btn pri" onclick="completeSess()">Complete session ✓</div>
 </div>
 
 <script>
-  const state = JSON.parse(localStorage.getItem('wo-state') || '{}');
-  let currentTab = 'a';
-  let sets = {};
-  let feels = {};
-  let timers = {};
-  let restTimer = null;
-  let restRemaining = 0;
-  let restTotal = 60;
-  let activeHoldTimer = null;
+const S = JSON.parse(localStorage.getItem('practice-v2') || '{}');
+let cur = 'a';
+let sets = {}, feels = {}, timers = {}, restT = null, restRem = 0;
+const REST = 60;
 
-  const REST_DURATION = 60;
+function save(){ localStorage.setItem('practice-v2', JSON.stringify(S)); }
 
-  function save() { localStorage.setItem('wo-state', JSON.stringify(state)); }
+function go(t){
+  cur = t;
+  ['a','b','h'].forEach(x => {
+    document.getElementById('page-'+x).classList.toggle('on', x===t);
+    const el = document.getElementById('tab-'+x);
+    el.className = 'tab';
+    if(x===t){ if(x==='a') el.classList.add('ta'); else if(x==='b') el.classList.add('tb'); else { el.classList.add('th','active-h'); } }
+  });
+  document.getElementById('btm').style.display = t==='h' ? 'none' : 'flex';
+  if(t==='h') renderHist();
+  else { loadLast(); updateProg(); }
+}
 
-  function switchTab(tab) {
-    currentTab = tab;
-    ['a','b','hist'].forEach(t => {
-      document.getElementById('page-'+t).classList.toggle('visible', t === tab);
-      document.getElementById('tab-'+t).className = 'tab' + (t === tab ? (t === 'a' ? ' active-a' : t === 'b' ? ' active-b' : ' active-a') : '');
-    });
-    document.getElementById('bottom-nav').style.display = tab === 'hist' ? 'none' : 'flex';
-    if (tab === 'hist') renderHistory();
+function tick(row){
+  const b = row.querySelector('.chk-box');
+  const t = row.querySelector('.chk-txt');
+  b.classList.toggle('on');
+  t.classList.toggle('done');
+}
+
+function adjS(id, d){
+  sets[id] = Math.max(0,(sets[id]||0)+d);
+  document.getElementById('sv-'+id).textContent = sets[id];
+}
+
+function feel(id, v, btn){
+  feels[id] = v;
+  btn.closest('.feels').querySelectorAll('.fb').forEach((b,i) => {
+    b.className = 'fb' + (i+1===v ? ' f'+v : '');
+  });
+}
+
+function chkPR(id){
+  const v = parseInt(document.getElementById('rv-'+id)?.value);
+  if(!v) return;
+  if(!S.prs) S.prs = {};
+  const badge = document.getElementById('pr-'+id);
+  if(badge && v > (S.prs[id]||0)){
+    badge.classList.add('on');
+    S.prs[id] = v; save();
   }
+}
 
-  function toggleCheck(row) {
-    const box = row.querySelector('.check-box');
-    const text = row.querySelector('.check-text');
-    box.classList.toggle('ticked');
-    text.classList.toggle('done-text');
-    updateProgress();
+function markDone(id, btn){
+  const card = document.getElementById(id);
+  const done = card.classList.toggle('done');
+  btn.classList.toggle('on', done);
+  if(done) startRest();
+  updateProg();
+}
+
+function pickImg(el){ el.querySelector('input[type=file]').click(); }
+
+function loadImg(e, el){
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ev => { el.innerHTML = '<img src="'+ev.target.result+'" alt="">'; };
+  r.readAsDataURL(f);
+}
+
+function tTimer(id, dur){
+  const disp = document.getElementById('td-'+id);
+  const btn = document.getElementById('tb-'+id);
+  if(timers[id]){
+    clearInterval(timers[id]); timers[id]=null;
+    disp.className='t-disp'; btn.className='t-btn';
+    btn.innerHTML='<svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>';
+    disp.textContent='0:'+String(dur).padStart(2,'0'); return;
   }
-
-  function adjSet(id, delta) {
-    sets[id] = Math.max(0, (sets[id] || 0) + delta);
-    document.getElementById('sets-' + id).textContent = sets[id];
-  }
-
-  function setFeel(id, val, btn) {
-    feels[id] = val;
-    const group = btn.closest('.feel-group');
-    group.querySelectorAll('.feel-btn').forEach((b, i) => {
-      b.className = 'feel-btn' + (i+1 === val ? ' selected-'+val : '');
-    });
-  }
-
-  function checkPR(id) {
-    const val = parseInt(document.getElementById('reps-' + id)?.value);
-    const key = 'pr-' + id;
-    const prev = state.prs?.[id] || 0;
-    const badge = document.getElementById('pr-' + id);
-    if (!badge) return;
-    if (val > prev) {
-      badge.classList.add('show');
-      if (!state.prs) state.prs = {};
-      state.prs[id] = val;
-      save();
+  let rem = dur;
+  disp.classList.add('run'); btn.classList.add('run');
+  btn.innerHTML='<svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="8" rx="1" fill="var(--coral)"/><rect x="7" y="2" width="3" height="8" rx="1" fill="var(--coral)"/></svg>';
+  timers[id] = setInterval(()=>{
+    rem--;
+    const m=Math.floor(rem/60), s=rem%60;
+    disp.textContent=m+':'+String(s).padStart(2,'0');
+    if(rem<=0){
+      clearInterval(timers[id]); timers[id]=null;
+      disp.className='t-disp fin';
+      btn.className='t-btn';
+      btn.innerHTML='<svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="var(--teal-mid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      setTimeout(()=>{ disp.className='t-disp'; disp.textContent='0:'+String(dur).padStart(2,'0'); btn.innerHTML='<svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>'; },2000);
+      startRest();
     }
-  }
+  },1000);
+}
 
-  function markDone(cardId, btn, exId) {
-    const card = document.getElementById(cardId);
-    const isDone = card.classList.toggle('completed');
-    btn.classList.toggle('checked', isDone);
-    if (isDone) startRestTimer();
-    updateProgress();
-  }
+function startRest(){
+  if(restT) clearInterval(restT);
+  restRem = REST;
+  const ol=document.getElementById('rest-ol');
+  const n=document.getElementById('rest-n');
+  const f=document.getElementById('rest-fill');
+  ol.classList.add('show'); n.textContent=restRem; n.classList.remove('urg'); f.style.width='100%';
+  restT = setInterval(()=>{
+    restRem--;
+    n.textContent=restRem;
+    f.style.width=Math.round(restRem/REST*100)+'%';
+    if(restRem<=10) n.classList.add('urg');
+    if(restRem<=0) skipRest();
+  },1000);
+}
 
-  function replaceImage(imgDiv) {
-    imgDiv.querySelector('input[type=file]').click();
-  }
+function skipRest(){
+  if(restT){ clearInterval(restT); restT=null; }
+  document.getElementById('rest-ol').classList.remove('show');
+}
 
-  function loadImage(event, imgDiv) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-      imgDiv.innerHTML = '<img src="' + e.target.result + '" alt="exercise">';
-    };
-    reader.readAsDataURL(file);
-  }
+function updateProg(){
+  const p = cur==='a'?'page-a':'page-b';
+  const cards = document.querySelectorAll('#'+p+' .card');
+  const done = document.querySelectorAll('#'+p+' .card.done');
+  const pct = cards.length ? Math.round(done.length/cards.length*100) : 0;
+  const suf = cur==='a'?'a':'b';
+  document.getElementById('pl'+suf).textContent = done.length+' of '+cards.length+' exercises';
+  document.getElementById('pp'+suf).textContent = pct+'%';
+  document.getElementById('pf'+suf).style.width = pct+'%';
+}
 
-  function toggleTimer(id, duration) {
-    const display = document.getElementById('td-' + id);
-    const btn = document.getElementById('tb-' + id);
-    if (timers[id]) {
-      clearInterval(timers[id]);
-      timers[id] = null;
-      display.classList.remove('running');
-      btn.classList.remove('running');
-      btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>';
-      display.textContent = '0:' + String(duration).padStart(2,'0');
-      return;
-    }
-    let remaining = duration;
-    display.classList.add('running');
-    btn.classList.add('running');
-    btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="2" width="3" height="8" rx="1" fill="var(--coral)"/><rect x="7" y="2" width="3" height="8" rx="1" fill="var(--coral)"/></svg>';
-    timers[id] = setInterval(() => {
-      remaining--;
-      const m = Math.floor(remaining / 60);
-      const s = remaining % 60;
-      display.textContent = m + ':' + String(s).padStart(2,'0');
-      if (remaining <= 0) {
-        clearInterval(timers[id]);
-        timers[id] = null;
-        display.classList.remove('running');
-        display.classList.add('done-color');
-        btn.classList.remove('running');
-        btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="var(--teal-mid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-        setTimeout(() => {
-          display.classList.remove('done-color');
-          display.textContent = '0:' + String(duration).padStart(2,'0');
-          btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12"><polygon points="2,1 10,6 2,11" fill="var(--amber)"/></svg>';
-        }, 2000);
-        startRestTimer();
-      }
-    }, 1000);
-  }
+function loadLast(){
+  const hist = S.history||[];
+  const last = [...hist].reverse().find(h=>h.session===cur);
+  if(!last) return;
+  Object.keys(last.ex||{}).forEach(id=>{
+    const el = document.getElementById('la-'+id);
+    if(!el) return;
+    const d = last.ex[id];
+    let t = 'Last: ';
+    if(d.reps) t += d.reps+(d.unit||'');
+    if(d.sets) t += ' · '+d.sets+' sets';
+    if(d.feel) t += ' · felt '+d.feel;
+    el.textContent = t;
+  });
+}
 
-  function startRestTimer() {
-    if (restTimer) { clearInterval(restTimer); }
-    restRemaining = REST_DURATION;
-    restTotal = REST_DURATION;
-    const overlay = document.getElementById('rest-overlay');
-    const countEl = document.getElementById('rest-count');
-    const barEl = document.getElementById('rest-bar');
-    overlay.classList.add('visible');
-    countEl.textContent = restRemaining;
-    barEl.style.width = '100%';
-    countEl.classList.remove('urgent');
-    restTimer = setInterval(() => {
-      restRemaining--;
-      countEl.textContent = restRemaining;
-      barEl.style.width = Math.round((restRemaining / restTotal) * 100) + '%';
-      if (restRemaining <= 10) countEl.classList.add('urgent');
-      if (restRemaining <= 0) skipRest();
-    }, 1000);
-  }
+function completeSess(){
+  const ex = {};
+  document.querySelectorAll('#page-'+cur+' .card').forEach(card=>{
+    const id = card.id;
+    const rv = card.querySelector('.rep');
+    const sv = card.querySelector('.val');
+    ex[id] = { reps: rv?.value||null, sets: sv?parseInt(sv.textContent):null, feel: feels[id]||null, unit: rv?.placeholder||'' };
+  });
+  // timer data
+  const tIds = cur==='a' ? ['at1'] : ['bt1','bt2'];
+  tIds.forEach(id=>{ ex[id] = { feel: feels[id]||null }; });
 
-  function skipRest() {
-    if (restTimer) { clearInterval(restTimer); restTimer = null; }
-    document.getElementById('rest-overlay').classList.remove('visible');
-  }
+  const notes = document.getElementById('notes-'+cur)?.value||'';
+  if(!S.history) S.history=[];
+  S.history.push({ date: new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}), session: cur, ex, notes, ts: Date.now() });
+  updateStreak(); save();
+  alert('Session saved! 🔥');
+}
 
-  function updateProgress() {
-    const page = currentTab === 'a' ? 'page-a' : 'page-b';
-    const cards = document.querySelectorAll('#' + page + ' .ex-card, #' + page + ' .timer-card');
-    const done = document.querySelectorAll('#' + page + ' .ex-card.completed');
-    const pct = cards.length ? Math.round((done.length / cards.length) * 100) : 0;
-    const fillId = 'prog-' + currentTab + '-fill';
-    const pctId = 'prog-' + currentTab + '-pct';
-    const labelId = 'prog-' + currentTab + '-label';
-    if (document.getElementById(fillId)) {
-      document.getElementById(fillId).style.width = pct + '%';
-      document.getElementById(pctId).textContent = pct + '%';
-      document.getElementById(labelId).textContent = done.length + ' of ' + cards.length + ' exercises';
-    }
-  }
+function updateStreak(){
+  const hist = S.history||[];
+  const weeks = {};
+  hist.forEach(h=>{ const wk=getWk(new Date(h.ts)); if(!weeks[wk]) weeks[wk]=new Set(); weeks[wk].add(h.session); });
+  let streak=0, d=new Date();
+  while(true){ const wk=getWk(d); if(weeks[wk]&&weeks[wk].size>=1){ streak++; d.setDate(d.getDate()-7); } else break; }
+  S.streak=streak; renderStreak();
+}
 
-  function loadLastSession() {
-    const history = state.history || [];
-    const lastA = [...history].reverse().find(h => h.session === 'a');
-    const lastB = [...history].reverse().find(h => h.session === 'b');
-    const last = currentTab === 'a' ? lastA : lastB;
-    if (!last) return;
-    Object.keys(last.exercises || {}).forEach(id => {
-      const el = document.getElementById('last-' + id);
-      if (el) {
-        const ex = last.exercises[id];
-        el.textContent = 'Last: ' + (ex.reps ? ex.reps + (ex.unit||'') : '') + (ex.sets ? ' · ' + ex.sets + ' sets' : '') + (ex.feel ? ' · felt ' + ex.feel : '');
-      }
-    });
-  }
+function getWk(d){ const j=new Date(d.getFullYear(),0,1); return d.getFullYear()+'-W'+Math.ceil(((d-j)/86400000+j.getDay()+1)/7); }
 
-  function completeSession() {
-    const exercises = {};
-    document.querySelectorAll('#page-' + currentTab + ' .ex-card').forEach(card => {
-      const id = card.id.replace(/[ab]-ex-/, currentTab === 'a' ? 'a' : 'b');
-      const exKey = card.id.replace('a-ex-','a').replace('b-ex-','b');
-      const repsEl = card.querySelector('.rep-input');
-      const setsEl = card.querySelector('.set-val');
-      const feel = feels[exKey] || null;
-      if (repsEl || setsEl) {
-        exercises[exKey] = {
-          reps: repsEl ? repsEl.value : null,
-          sets: setsEl ? parseInt(setsEl.textContent) : null,
-          feel: feel,
-          unit: repsEl?.placeholder || ''
-        };
-      }
-    });
+function renderStreak(){
+  const s=S.streak||0;
+  document.getElementById('sc').textContent=s;
+  document.getElementById('sn').textContent=s;
+  document.getElementById('ss').textContent = s===0?'Complete a session this week to start your streak':s===1?'One week in — come back next week!':s+' weeks in a row 🔥 Keep the flame alive!';
+}
 
-    const notesEl = document.getElementById('notes-' + currentTab);
-    const entry = {
-      date: new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}),
-      session: currentTab,
-      exercises,
-      notes: notesEl?.value || '',
-      ts: Date.now()
-    };
-    if (!state.history) state.history = [];
-    state.history.push(entry);
-    updateStreak();
-    save();
-    alert('Session saved! Great work.');
-  }
+function toggleStreak(){ document.getElementById('streak-panel').classList.toggle('open'); }
 
-  function updateStreak() {
-    if (!state.history) return;
-    const weeks = {};
-    state.history.forEach(h => {
-      const d = new Date(h.ts);
-      const week = getWeekKey(d);
-      if (!weeks[week]) weeks[week] = new Set();
-      weeks[week].add(h.session);
-    });
-    let streak = 0;
-    const now = new Date();
-    let wk = getWeekKey(now);
-    while (weeks[wk] && weeks[wk].size >= 1) {
-      streak++;
-      const d = new Date(now);
-      d.setDate(d.getDate() - 7 * streak);
-      wk = getWeekKey(d);
-    }
-    state.streak = streak;
-    renderStreak();
-  }
+function resetSess(){
+  if(!confirm('Reset this session?')) return;
+  document.querySelectorAll('#page-'+cur+' .card').forEach(c=>c.classList.remove('done'));
+  document.querySelectorAll('#page-'+cur+' .ck').forEach(c=>c.classList.remove('on'));
+  document.querySelectorAll('#page-'+cur+' .val').forEach(e=>e.textContent='0');
+  document.querySelectorAll('#page-'+cur+' .rep').forEach(e=>e.value='');
+  document.querySelectorAll('#page-'+cur+' .fb').forEach(e=>e.className='fb');
+  document.querySelectorAll('#page-'+cur+' .chk-box').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('#page-'+cur+' .chk-txt').forEach(t=>t.classList.remove('done'));
+  document.querySelectorAll('#page-'+cur+' .pr').forEach(p=>p.classList.remove('on'));
+  const n=document.getElementById('notes-'+cur); if(n) n.value='';
+  sets={}; feels={}; updateProg();
+}
 
-  function getWeekKey(d) {
-    const jan1 = new Date(d.getFullYear(), 0, 1);
-    const week = Math.ceil(((d - jan1) / 86400000 + jan1.getDay() + 1) / 7);
-    return d.getFullYear() + '-W' + week;
-  }
+function renderHist(){
+  const hist=(S.history||[]).slice().reverse();
+  const list=document.getElementById('hist-list');
+  if(!hist.length){ list.innerHTML='<div class="hist-empty">No sessions logged yet.<br>Complete a session to see your history here.</div>'; return; }
+  list.innerHTML=hist.map(h=>{
+    const label=h.session==='a'?'Session A — Strength':'Session B — Flexibility';
+    const color=h.session==='a'?'var(--blue-bg);color:var(--blue)':'var(--teal-bg);color:var(--teal)';
+    return '<div class="hist-entry"><div class="hist-top"><div><div class="hist-date">'+h.date+'</div><div class="hist-sess">'+label+'</div></div><span class="hist-tag" style="background:'+color+'">'+h.session.toUpperCase()+'</span></div>'+(h.notes?'<div class="hist-note">'+h.notes+'</div>':'')+'</div>';
+  }).join('');
+}
 
-  function renderStreak() {
-    const s = state.streak || 0;
-    document.getElementById('streak-count').textContent = s;
-    document.getElementById('streak-big-num').textContent = s;
-    document.getElementById('streak-sub-text').textContent = s === 0
-      ? 'Complete a session this week to start your streak'
-      : s === 1 ? 'Keep going — come back next week!'
-      : s + ' weeks in a row. Keep the flame alive!';
-    const pill = document.querySelector('.streak-pill .streak-flame');
-    if (s >= 8) pill.textContent = '🔥🔥';
-    else if (s >= 4) pill.textContent = '🔥';
-    else pill.textContent = '🔥';
-  }
-
-  function toggleStreakDetail() {
-    document.getElementById('streak-detail-box').classList.toggle('visible');
-  }
-
-  function renderHistory() {
-    const history = (state.history || []).slice().reverse();
-    const list = document.getElementById('hist-list');
-    if (!history.length) {
-      list.innerHTML = '<div class="hist-empty">No sessions logged yet.<br>Complete a session to see your history.</div>';
-      return;
-    }
-    list.innerHTML = history.map(h => {
-      const label = h.session === 'a' ? 'Session A — Strength' : 'Session B — Mobility';
-      return '<div class="hist-entry"><div class="hist-row"><div><div class="hist-date">' + h.date + '</div><div class="hist-session">' + label + '</div></div></div>' + (h.notes ? '<div class="hist-note">' + h.notes + '</div>' : '') + '</div>';
-    }).join('');
-  }
-
-  function resetSession() {
-    if (!confirm('Reset this session?')) return;
-    document.querySelectorAll('#page-' + currentTab + ' .ex-card').forEach(c => c.classList.remove('completed'));
-    document.querySelectorAll('#page-' + currentTab + ' .done-check').forEach(c => c.classList.remove('checked'));
-    document.querySelectorAll('#page-' + currentTab + ' .set-val').forEach(el => el.textContent = '0');
-    document.querySelectorAll('#page-' + currentTab + ' .rep-input').forEach(el => el.value = '');
-    document.querySelectorAll('#page-' + currentTab + ' .feel-btn').forEach(el => el.className = 'feel-btn');
-    document.querySelectorAll('#page-' + currentTab + ' .check-box').forEach(b => b.classList.remove('ticked'));
-    document.querySelectorAll('#page-' + currentTab + ' .check-text').forEach(t => t.classList.remove('done-text'));
-    const notes = document.getElementById('notes-' + currentTab);
-    if (notes) notes.value = '';
-    sets = {}; feels = {};
-    updateProgress();
-  }
-
-  renderStreak();
-  switchTab('a');
-  setTimeout(loadLastSession, 100);
+renderStreak();
+go('a');
 </script>
 </body>
 </html>
